@@ -1,0 +1,65 @@
+Sample ID 1,Sample ID 2,date_collected,year_collected,beekeeper,yard_name,vt_township,latitude,longitude
+Battaglini 1,Pollen (trap),14-May,2021,Jeff Battaglini,Home Yard,West Wardsboro,43.011502,-72.86854
+Battaglini 2,Pollen (trap),18-Jun,2021,Jeff Battaglini,Home Yard,West Wardsboro,43.011502,-72.86854
+Battaglini 3,Pollen (trap),6-Jul,2021,Jeff Battaglini,Home Yard,West Wardsboro,43.011502,-72.86854
+Battaglini 4,Pollen (trap),20-Aug,2021,Jeff Battaglini,Home Yard,West Wardsboro,43.011502,-72.86854
+Mraz 1,Pollen (trap),27-May,2021,Chas Mraz,Fish & Game,Addison,44.085664,-73.349915
+Mraz 2,Pollen (trap),19-Jun,2021,Chas Mraz,Fish & Game,Addison,44.085664,-73.349915
+Mraz 3,Pollen (trap),31-Jul,2021,Chas Mraz,Fish & Game,Addison,44.085664,-73.349915
+Mraz 4,Pollen (trap),26-Aug,2021,Chas Mraz,Fish & Game,Addison,44.085664,-73.349915
+Mraz 5,Pollen (trap),21-Sep,2021,Chas Mraz,Fish & Game,Addison,44.085664,-73.349915
+Palmer 1,Pollen (trap),26-May,2021,Mike Palmer,Boulerice,Swanton,44.86489,-73.116769
+Palmer 2,Pollen (trap),19-Jun,2021,Mike Palmer,Boulerice,Swanton,44.86489,-73.116769
+Palmer 3,Pollen (trap),2-Aug,2021,Mike Palmer,Boulerice,Swanton,44.86489,-73.116769
+Palmer 4,Pollen (trap),26-Aug,2021,Mike Palmer,Boulerice,Swanton,44.86489,-73.116769
+Suddaby 1,Pollen (trap),30-Jul,2021,Zachary Suddaby,,Cabot,44.372678,-72.307396
+Suddaby 2,Pollen (trap),3-Aug,2021,Zachary Suddaby,,Cabot,44.372678,-72.307396
+Suddaby 3,Pollen (trap),27-Aug,2021,Zachary Suddaby,,Cabot,44.372678,-72.307396
+1,Pollen (trap),14-May,2022,Mike Palmer,Boulerice,Swanton,44.86491,-73.116819
+2,Pollen (trap),10-May,2022,Chas Mraz,Fish & Game,Addison,44.085583,-73.3497339
+3,Pollen (trap),23-May,2022,Jeff Battaglini,Home Yard,West Wardsboro,43.011502,-72.86854
+4,Pollen (trap),22-Jul,2022,Chas Mraz,Fish & Game,Addison,44.085583,-73.3497339
+5,Pollen (trap),22-Jul,2022,Chas Mraz,Old Lady,Addison,44.047408,-73.298375
+6,Pollen (trap),22-Jul,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+7,Pollen (trap),6-Aug,2022,Andrew Munkres,Furniture,Salisbury,43.941185,-73.108882
+8,Pollen (trap),6-Aug,2022,Andrew Munkres,Old Vittum,Bridport,43.991436,-73.284946
+9,Pollen (trap),29-Jul,2022,Chas Mraz,Fish & Game,Addison,44.085583,-73.3497339
+10,Pollen (trap),29-Jul,2022,Chas Mraz,Old Lady,Addison,44.047408,-73.298375
+11,Pollen (trap),29-Jul,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+12,Pollen (trap),13-Aug,2022,Andrew Munkres,Furniture,Salisbury,43.941185,-73.108882
+13,Pollen (trap),13-Aug,2022,Andrew Munkres,Old Vittum,Bridport,43.991436,-73.284946
+14,Pollen (trap),6-Aug,2022,Chas Mraz,Fish & Game,Addison,44.085583,-73.3497339
+15,Pollen (trap),6-Aug,2022,Chas Mraz,Old Lady,Addison,44.047408,-73.298375
+16,Pollen (trap),6-Aug,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+17,Pollen (trap),18-Aug,2022,Andrew Munkres,Furniture,Salisbury,43.941185,-73.108882
+18,Plant Tissue,18-May,2022,Andrew Munkres,Quends Field,,,
+19,Plant Tissue,28-Jul,2022,Andrew Munkres,Heudorf #1,,,
+20,Plant Tissue,28-Jul,2022,Andrew Munkres,Heudorf #2,,,
+21,Plant Tissue,14-Sep,2022,Andrew Munkres,Rheaume,,,
+22,Plant Tissue,14-Sep,2022,Andrew Munkres,Rheaume,,,
+23,Plant Tissue,16-Sep,2022,Andrew Munkres,Lorenzo,,,
+24,Plant Tissue,16-Sep,2022,Andrew Munkres,Lorenzo,,,
+25,Pollen (trap),1-Sep,2022,Fred Putnam,Home Yard,Brandon,43.815267,-73.071328
+26,Honey,26-Oct,2022,Kate Blofson,Class Hive,West Wardsboro,43.0300748,-72.851354
+Wales1,Pollen (in-hive),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Wales2,Pollen (in-hive),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Wales3,Pollen (in-hive),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Wales4,Pollen (in-hive),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Waltham1,Pollen (in-hive),12-Oct,2022,Chas Mraz,Waltham,New Haven,44.09401,-73.20224
+Waltham2,Pollen (in-hive),12-Oct,2022,Chas Mraz,Waltham,New Haven,44.09401,-73.20224
+Waltham4,Pollen (in-hive),12-Oct,2022,Chas Mraz,Waltham,New Haven,44.09401,-73.20224
+GovFarm1,Pollen (in-hive),12-Oct,2022,Chas Mraz,Government Farm,Weybridge,44.03234,-73.18376
+GovFarm2,Pollen (in-hive),12-Oct,2022,Chas Mraz,Government Farm,Weybridge,44.03234,-73.18376
+GovFarm3,Pollen (in-hive),12-Oct,2022,Chas Mraz,Government Farm,Weybridge,44.03234,-73.18376
+GovFarm4,Pollen (in-hive),12-Oct,2022,Chas Mraz,Government Farm,Weybridge,44.03234,-73.18376
+Wales1,Bees (live),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Wales2,Bees (live),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Wales3,Bees (live),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Wales4,Bees (live),12-Oct,2022,Chas Mraz,Wales,Weybridge,44.062437,-73.237016
+Waltham1,Bees (live),12-Oct,2022,Chas Mraz,Waltham,New Haven,44.09401,-73.20224
+Waltham2,Bees (live),12-Oct,2022,Chas Mraz,Waltham,New Haven,44.09401,-73.20224
+Waltham3,Bees (live),12-Oct,2022,Chas Mraz,Waltham,New Haven,44.09401,-73.20224
+Waltham4,Bees (live),12-Oct,2022,Chas Mraz,Waltham,New Haven,44.09401,-73.20224
+GovFarm2,Bees (live),12-Oct,2022,Chas Mraz,Government Farm,Weybridge,44.03234,-73.18376
+GovFarm3,Bees (live),12-Oct,2022,Chas Mraz,Government Farm,Weybridge,44.03234,-73.18376
+GovFarm4,Bees (live),12-Oct,2022,Chas Mraz,Government Farm,Weybridge,44.03234,-73.18376

@@ -1,0 +1,132 @@
+Sample ID 1,Sample_Type,Date_collected,Year_collected,# hives,Beekeeper,Yard_name,Vt_township,Latitude,Longitude,Weight(g),Notes,Row Crop Site
+Rath 1,Pollen,13-May,2023,1,Jack Rath,IVA Berry Farm,Pawlet,43.401958,-73.246195,8.5,"trap on from 5/10-5/13, corn planted 5/11",Y
+Rath 2,Soil ,13-May,2023,NA,Jack Rath,IVA Berry Farm,Pawlet,43.401958,-73.246195,11.3,"From both edges of beeyard, ~3 ft from cornfield, planted 5/11",Y
+Wolfe 1,Pollen,14-May,2023,1,Julie Wolfe,Williston Wolfe Apiary ,Williston,44.407409,-73.0910849,9.2,trap on from 5/12-5/14,Y?
+Battaglini 1,Pollen,25-May,2023,1,Jeff Battaglini,Lesley,Wardsboro,43.011238,-72.868524,8.1,"trap on from 5/24-5/25, apiary not near corn",N
+Baczewski 1,Pollen,10-May,2023,1,Rebecca Baczewski,Home,Westford,44.602742,-73.022346,7.9,"apiary not near corn, collected 5/8-5/10",N
+Baczewski 2,Pollen,26-Jul,2023,1,Rebecca Baczewski,Home,Westford,44.602742,73.022346,8.3,Not within 3 miles of any corn or soybean ,N
+Rainville 1,Pollen,9-May,2023,1,Eric Rainville,Cider Bees,Sheldon,44.90437,-72.985783,9,"corn planted 5/7 and 5/8, dates collected 5/8-5/9",Y
+Lasly 1,Pollen,12-May,2023,1,Jessi Lasly,Lasly homestead,Franklin,44.973299,-72.933607,8.3,"field at 44.976443, -72.9307762, planted 5/10",Y
+Lasly 2,Soil ,11-May,2023,NA,Jessi Lasly,NA,Franklin,44.9751894,-72.9332754,12,taken from opposite side of river bank from the field afternoon after planting,Y
+Lasly 3,Plant,11-May,2023,NA,Jessi Lasly,NA,Franklin,44.9745939,-72.9317287,15.7,taken from unmowed area about 20-50 feet from field day after planting,Y
+Lasly 4,Water,11-May,2023,NA,Jessi Lasly,NA,Franklin,44.9751894,-72.9332754,,taken near drainage tile pipe running into river day after planting,Y
+Mraz 1,Pollen,10-May,2023,1,Curtis Mraz,Berry Farm,Charlotte,44.29212,-73.24482,14.6,seeding within 2 miles (not very close),N
+Mraz 2,Pollen,10-May,2023,1,Curtis Mraz,Berry Farm,Charlotte,44.29212,-73.24482,14.7,,N
+Mraz 3,Pollen,10-May,2023,2,Curtis Mraz,Wales,Weybridge,44.06245,-73.23708,14,"field prep, spraying, drill seeding all happening on adjacent fields",Y
+Mraz 4,Pollen,18-May,2023,1,Curtis Mraz,Wales,Weybridge,44.06245,-73.23708,14.1,"field prep, spraying, drill seeding all happening on adjacent fields",Y
+Mraz 5,Pollen,18-May,2023,1,Curtis Mraz,Wales,Weybridge,44.06245,-73.23708,9.1,"field prep, spraying, drill seeding all happening on adjacent fields",Y
+Mraz 6,Pollen,23-May,2023,1,Curtis Mraz,Chas's House,Middlebury,44.01887,-73.1609,8.2,"no visibly close corn or soy, near the downtown of Middlebury",N
+Mraz 7,Pollen,24-May,2023,2,Curtis Mraz,Gov't House,Weybridge,44.03235,-73.18379,8.7,Seeding and field prep with two miles and two days of the collection date,N
+Lane 1,Pollen,5/11- 5/13,2023,1,Sandy & Peter Lane,NA,Fairfax,44.65298,-73.03264,1.1,McNall Road corn fields planted 5/10/23 ~1/4 mile distance. Pollen trap collection ~48 hours,Y
+Lane 2,Soil ,11-May,2023,NA,Sandy & Peter Lane,NA,Fairfax,44.6554,-73.02778,8.9,Hive ~300m from corn field planted 5/10,Y
+Lane 3,Flower/ Dandelion,11-May,2023,NA,Sandy & Peter Lane,NA,Fairfax,44.6554,-73.02778,5.3,Next to corn field,Y
+Lane 4,Water,11-May,2023,NA,Sandy & Peter Lane,NA,Fairfax,44.65423,-73.02027,,Farm out +  low pipe near Brown's River,Y
+Lane 5,Pollen,6-Aug,2023,1,Sandy & Peter Lane,N/A,Fairfax,44.56298,73.03264,1.8,McNall Road Corn fields - about 1/4 mile,Y
+Achilles 1,Pollen,5/8 - 5/10,2023,1,Rob & Cheryl Achilles,Briar's Honey Patch,Colchester,44.555781,-73.136699,7.9,Hives located 3-5 miles; no corn in area (too wet) *Additional 110g sample sotred frozen if needed,N
+Achilles 2,Pollen,5/11 - 5/13 ,2023,1,Rob & Cheryl Achilles,Briar's Honey Patch,Colchester,44.555781,-73.136699,5,Hives located 3-5 miles; no corn in area (too wet) *Additional 110g sample sotred frozen if needed,N
+Achilles 3,Pollen,5/13 - 5/15,2023,1,Rob & Cheryl Achilles,Briar's Honey Patch,Colchester,44.555781,-73.136699,8.1,Hives located 3-5 miles; no corn in area (too wet) *Additional 110g sample sotred frozen if needed,N
+Achilles 4,Pollen ,5/15 - 5/18,2023,1,Rob & Cheryl Achilles,Briar's Honey Patch,Colchester,44.555781,-73.136699,1.5,Hives located 3-5 miles; no corn in area (too wet) *Additional 110g sample sotred frozen if needed,N
+Deemer 1,Pollen,5/16 - 5/18,2023,2,Kathy Deemer,Bee Tender Farm,Shelburne,44.4071848,-73.1946316,7.6,Hinesburgh Rd Field tlled/planted 5/14/23,Y
+Deemer 2,Pollen,31-Jul,2023,N/A,Kathy Deemer,Bee Tender Farm,Shelburne,44.4071848,-73.1946316,5.1,,Y
+Alger 1,Soil ,15-May,2023,NA,Mike Palmer,Rainville- Palmer,Highgate,44.9451574,-73.0289746,15.4,"edge of corn field recently planted, date planted unknown. Palmer yard",Y
+Alger 2,Plant ,16-May,2023,NA,Samantha Alger,NA,Bridport,44.011646,-73.309799,7.3,"dandelion, planted 5/16/23 adjacent to field ~30 ft from field upwind",Y
+Alger 3,Plant ,16-May,2023,NA,Samantha Alger,NA,Bridport,44.0142877,-73.3101422,4.9,"apple tree, planted 5/16/23 ~3 ft from field downwind",Y
+Alger 4,Pollen,19-May,2023,1,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,9,corn planting unkown. Palmer yard,Y
+Alger 5,Pollen,19-May,2023,1,Mike Palmer,Yandow Palmer,St. Albans Town,44.84969,-73.144796,8.8,planting unkown. Palmer yard,Y
+Alger 6,Dandelion,19-May,2023,NA,Mike Palmer,Decker Palmer,Swanton,44.879938,-73.075525,6.7,"not sure if planted, field looked planted but didn't see seeds, collected dandelion in bee yard. Palmer yard",Y
+Alger 7,Pollen,19-May,2023,1,Mike Palmer,Decker Palmer,Swanton,44.879938,-73.075525,9,Palmer yard,Y
+Alger 8,Soil ,19-May,2023,NA,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,17.3,"Soy seeds sprouting, can visualize neonic seeds, soil surrounding sprouting seeds. Palmer yard",Y
+Alger 9,Soy seeds + sprouts,19-May,2023,NA,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,,"Soy seeds + sprouts, seed casing. Palmer yard",Y
+Alger 10,Pollen,19-May,2023,1,Mike Palmer,Boulerice Palmer,Swanton,44.865005,-73.116706,9.5,Palmer yard,Y
+Alger 11,Pollen,19-May,2023,5,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,8.8,Palmer yard,Y
+Alger 12,Pollen,19-May,2023,1,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,9.2,Palmer yard,Y
+Alger 13,Pollen,27-May,2023,1,Chas Mraz,Hort farm-CVA,South Burlington,44.433799,-73.198925,9.1,"Chas hives, no ag row crops",N
+Braman 1,Pollen,5-Jun,2023,1,Bianca Braman,Belrose,Milton,44.651309,-73.164947,9.2,"no data sheet, does not know when corn was planted",
+Putnam 1,Pollen ,19-May,2023,2,Fred Putnam Jr.,Putnam home apiary,Brandon,43.81516667,-73.07111111,9.7,Several hundred acres of ag field corn within 2 miles of this apiary in all direction. (sample ID #7/8),Y
+Putnam 2,Pollen,19-May,2023,2,Fred Putnam Jr.,Putnam Sudbury apiary,Sudbury,43.824419,-73.1739,9.4,No ag row crops within several miles of this apiary (Sample ID #6/16),N
+Munkres 1,Pollen,22-May,2023,2,Andrew Munkres,Old Vittum,Bridport,43.991417,-73.285111,8.5,1/4 mile from corn planted 5/19. Pollen collected 5/21-5/22. A little rsin on 5/20,Y
+Rath 3,Pollen,20-May,2023,1,Jack Rath,Home Yard ,Pawlet,43.34052,73.23218,9.5,"Planted 5/18, trapped 5/18-5/20",Y
+Alger 9A,Empty Seed Casing,20-May,2023,N/A,Samantha Alger,Ferland Palmer,Highgate,44.948247,-73.082924,0.015,Empty seed casing from Palmer yard,Y
+Alger 9B,Intact Seed,20-May,2023,N/A,Samantha Alger,Ferland Palmer,Highgate,44.948247,-73.082924,0.3,Intact seed from Palmer yard,Y
+Alger 9C,One Sprouted Soy Seedling,20-May,2023,N/A,Samantha Alger,Ferland Palmer,Highgate,44.948247,-73.082924,0.7,One sprouted soy seed from Palmer yard,Y
+Alger 9D,Soil ,20-May,2023,N/A,Samantha Alger,Ferland Palmer,Highgate,44.948247,-73.082924,5,~5g of soil from Palmer yard,Y
+Alger 14,Pollen,4-Aug,2023,1,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,6.3,Corn tassel,Y
+Alger 15,Pollen,4-Aug,2023,1,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,8.2,Soy bloom nearly over,Y
+Alger 16,Pollen,4-Aug,2023,1,Mike Palmer,Decker Palmer,Swanton,44.879938,-73.075525,8.3,Corn tassel,Y
+Alger 17,Pollen,4-Aug,2023,1,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,8.7,Corn tassel,Y
+Alger 18,Pollen,4-Aug,2023,1,Mike Palmer,Yandow Palmer,St. Albans Town,44.84969,-73.144796,N/A,Corn tassel,Y
+Alger 19,Pollen,4-Aug,2023,1,Mike Palmer,Boulerice Palmer,Swanton,44.865005,-73.116706,8.7,Corn tassel,Y
+Alger 20,Pollen,29-Jul,2023,1,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,9.3,Soy bloom ,Y
+Alger 21,Pollen,8/1/23,2023,1,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,6.2,Corn tassel,Y
+Alger 22,Plant,1-Aug,2023,N/A,Mike Palmer,Boulerice Palmer,Swanton,44.865005,-73.116706,5.3,Corn tassel,Y
+Alger 23,Plant,8/1/23,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,5.2,Corn tassel,Y
+Alger 24,Plant,8/1/23,2023,N/A,Mike Palmer,Decker Palmer,Swanton,44.879938,-73.075525,5.2,Corn tassel,Y
+Alger 25,Plant,8/1/23,2023,N/A,Mike Palmer,Yandow Palmer,St. Albans Town,44.84969,-73.144796,5.7,Corn tassel,Y
+Alger 26,Plant,26-Jul,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,8.1,Soy Bloom ,Y
+Alger 27,Plant,26-Jul,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,2.8,Corn tassel,Y
+Stanley 1,Pollen,31-Jul,2023,1,Dave/Carol Stanley,Stanley's,Fairfax,44.66194,-73.03492,8.6,Corn - not sure of plant date,Y
+Alger 28,Pollen,8-Aug,2023,1,Mike Palmer,Boulerice Palmer,Swanton,44.865005,-73.116706,9.1,Corn tassel,Y
+Alger 29,Pollen,8-Aug,2023,1,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,7.8,Corn tassel,Y
+Alger 30,Pollen,8-Aug,2023,1,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,8.9,Corn tassel,Y
+Alger 31,Pollen,8-Aug,2023,1,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,7.6,Corn tassel,Y
+Alger 32,Pollen,8-Aug,2023,1,Mike Palmer,Yandow Palmer,St. Albans Town,44.84969,-73.144796,9.4,Corn tassel,Y
+Alger 33,Pollen,8-Aug,2023,1,Mike Palmer,Decker Palmer,Swanton,44.879938,-73.075525,9.4,Corn tassel,Y
+Alger 34 ,Pollen,4-Aug,2023,1,Chas Mraz,UVM Horticulture Farm,South Burlington,44.43122,73.20444,6.9,UVM Horticulture farm,N
+Bowers 1 ,Pollen,8/7/23,2023,1,Anne Bowers,N/A,Richford,44.916824,-72.7141557,4,About 500 yards from hives to corn field ,Y
+Alger 35,Plant,7/26/23,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,3.9,Corn tassel,Y
+Alger 36,Plant,8-Aug,2023,N/A,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,2.2,Corn tassel,Y
+Alger 37,Plant,26-Jul,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,3.6,Soy bloom,Y
+Alger 38,Plant,26-Jul,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,4,Soy bloom,Y
+Alger 39,Plant,26-Jul,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,3.6,Soy bloom,Y
+Battaglini 2,Pollen,10-Aug,2023,1,Jeff Battaglini,Lesley,West Wardsboro,44.65057,73.16474,9.9,"Zero ag near me, zero within miles",N
+Alger 40,Plant,8-Aug,2023,N/A,Mike Palmer,Yandow Palmer,St. Albans Town,44.84969,-73.144796,5.1,Corn tassel,Y
+Rath 4,Pollen,8-Aug,2023,1,Jack Rath,Home Yard ,Pawlet,43.34052,73.23218,8,,N?
+Rath 5,Plant,10-Aug,2023,N/A,Jack Rath,Liebigs Berry,Pawlet,43.402164,-73.246465,3.4,Corn tassel,Y
+Rath 6,Pollen,6-Aug,2023,N/A,Jack Rath,Liebigs Berry,Pawlet,43.402164,-73.246465,9.6,Surrounded by corn,Y
+Braman 1,Pollen,10-Aug,2023,1,Bianca Braman,Belrose,Milton,44.65057,73.16474,9.6,,N?
+Battaglini 3,Plant,11-Aug,2023,N/A,Jeff Battaglini,Home Yard ,West Wardsboro,43.011217,-72.868599,8.6,Milkweed leaves,N
+Alger 41,Plant,8-Aug,2023,N/A,Mike Palmer,Boulerice Palmer,Swanton,44.865005,-73.116706,5.2,Corn tassel,Y
+Rath 7,Plant,10-Aug,2023,N/A,Jack Rath,Liebigs Berry,Pawlet,43.402164,-73.246465,5,Corn tassel,Y
+Alger 42,Plant,26-Jul,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,2.8,Corn tassel,Y
+Alger 43,Plant,8-Aug,2023,N/A,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,5.3,Corn tassel,Y
+Alger 44,Plant,8-Aug,2023,N/A,Mike Palmer,Boulerice Palmer,Swanton,44.865005,-73.116706,4.7,Corn tassel,Y
+Alger 45,Plant,8-Aug,2023,N/A,Mike Palmer,Decker Palmer,Swanton,44.879938,-73.075525,5.3,Corn tassel,Y
+Alger 46,Plant,8-Aug,2023,N/A,Mike Palmer,Decker Palmer,Swanton,44.879938,-73.075525,5.9,Corn tassel,Y
+Alger 47,Plant,8-Aug,2023,N/A,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,4.3,Corn tassel,Y
+Alger 48,Plant,8-Aug,2023,N/A,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,3.4,Corn tassel,Y
+Alger 49,Plant,8-Aug,2023,N/A,Mike Palmer,Yandow Palmer,St. Albans Town,44.84969,-73.144796,4.5,Corn tassel,Y
+Alger 50,Plant,8-Aug,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,6.5,Corn tassel,Y
+Alger 51,Plant,8-Aug,2023,N/A,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,4.8,Corn tassel,Y
+Alger 52,Plant,8-Aug,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,5.4,Corn tassel,Y
+Rainville 1,Pollen,6-Aug,2023,1,Eric Rainville,Cider Bees,Sheldon,44.90456,72.98568,9.5,Near corn field,Y
+Dunn 1,Pollen,8/6/23,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,8,No pesticide use on adjacent property since 2000. Nitrile gloves worn while handling all Dunn samples. ,?
+Dunn 2,Pollen,8-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,7.8,Apiary is registered with PA Dept. of Ag. ,?
+Dunn 3,Plant,14-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,2,"Clover w/in 10 yds of corn field, bees on blossoms",Y
+Dunn 4,Plant,14-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,5.5,"Milkweed and Joe Pye Weed w/in 10 yds of corn field, bees on blossoms",Y
+Dunn 5,Plant,14-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,4.3,"Golden Rod w/in 10 yds of corn field, bees on blossoms",Y
+Dunn 6,Pollen,5-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,7.7,Same hive as Dunn 1,?
+Dunn 7,Pollen,8-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,8.7,Same hive as Dunn 2,?
+Alger 53,Pollen,13-Sep,2023,1,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,2.9,Only hive with new pollen during sampling period,?
+Alger 54,Plant,8-Sep,2023,N/A,Mike Palmer,Boulerice Palmer,Swanton,44.879938,-73.075525,5.8,Golden rod  ,Y
+Alger 55,Plant,10-Sep,2023,N/A,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,5.8,NY Aster,Y
+Alger 56,Plant,10-Sep,2023,N/A,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,5.9,Golden rod,Y
+Alger 57,Plant,13-Sep,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,8.9,NY Aster,Y
+Alger 58,Plant,8-Sep,2023,N/A,Mike Palmer,Yandow palmer,St. Albans Town,44.84969,-73.082924,5.5,Golden rod,Y
+Baczewski 3,Pollen,1-Sep,2023,1,Rebecca Baczewski,Home,Westford,44.602742,-73.022346,9.3,,N
+Putnam 3,Pollen,4-Sep,2023,1,Fred Putnam Jr.,Putnam Home Apiary,Brandon,43.81516667,-73.07111111,9.7,Several hundred acres of ag field corn and soybeans from 150 yards to 2 miles in all directions from the apiary. Major goldenrod nectar flow on during collection time. (Putnam #7/8),Y
+Putnam 4,Pollen,10-Sep,2023,1,Fred Putnam Jr.,Putnam Sudbury Apiart,Sudbury,43.824419,-73.1739,10,No ag. row crops w/in several miles of this apiary. Major goldenrod nectar flow on during collection time. (Putnam #6/16),N
+Putnam 5,Pollen,13-Aug,2023,1,Fred Putnam Jr.,Putnam Sudbury Apiary,Sudbury,43.824419,-73.1739,10.2,No ag row crops w/in several miles of this apiary. (Putnam # 6/16),N
+Putnam 6,Pollen,10-Aug,2023,1,Fred Putnam Jr.,Putnam Home Apiary,Brandon,43.81516667,-73.07111111,7.9,Several hundred acres of ag field corn and soybeans from 150 yds to 2 miles in all directions from this apiary. (Putnum #7/8),Y
+Alger 59,Plant,20-Sep,2023,N/A,Mike Palmer,Yandow palmer,St. Albans Town,44.84969,-73.082924,6.3,NY Aster,Y
+Alger 60,Plant,10-Sep,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,5.7,NY Aster,Y
+Alger 61,Plant,10-Sep,2023,N/A,Mike Palmer,Yandow palmer,St. Albans Town,44.84969,-73.082924,5.1,Goldenrod,Y
+Alger 62,Plant,8-Sep,2023,N/A,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,5.1,Goldenrod,Y
+Alger 63,Plant,10-Sep,2023,N/A,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,5.8,NY Aster,Y
+Alger 64,Plant,10-Sep,2023,N/A,Mike Palmer,Boulerice Palmer,Swanton,44.879938,-73.075525,5.6,Goldenrod,Y
+Alger 65,Plant,10-Sep,2023,N/A,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,5.7,Goldenrod,Y
+Alger 66,Plant,10-Sep,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,5.4,Goldenrod,Y
+Braman 2,Bees,10-Oct,2023,N/A,Bianca Braman,Adams Turkey Farm 1,Westford,44.5891136,-73.0566127,3.1,"Dead bees at entrance, twitching bees under hive cover",?
+Braman 4,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 1,Milton,44.675881,-73.117474,4.2,"Dead bees at entrance, twitching bees under hive cover",?
+Braman 5,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 2,Milton,44.675881,-73.117474,2.2,"Dead bees at entrance, twitching bees under hive cover, strong colony otherwise, lots of black bees",?
+Braman 6,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 3,Milton,44.675881,-73.117474,2.9,"Dead bees at entrance, twitching bees under hive cover, queenless",?
+Achilles 1,Pollen,6-Oct,2023,2,Cheryl Achilles,Briar's Honey Patch,Colchester,44.555776,-73.136709,3.3,,likely same as briar honey patch andnot near corn
