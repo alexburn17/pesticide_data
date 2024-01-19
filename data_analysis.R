@@ -1,5 +1,6 @@
-
-# Cornell Pesticide Data Analysis 
+# Cornell Pesticide Data Analysis 2021-2023
+# P. Alexander Burnham and Samantha A. Alger
+# 19 January 2023
 
 library(tidyverse)
 library(dplyr)
@@ -68,4 +69,6 @@ pest22_numeric <- return_to_numeric(pest22)
 plant23_numeric <- return_to_numeric(plant23)
 pollen23_numeric <- return_to_numeric(pollen23)
 
+# Begin figures and analyses here...
+#############################################################################
 
