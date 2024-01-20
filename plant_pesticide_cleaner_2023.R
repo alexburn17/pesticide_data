@@ -108,7 +108,7 @@ pest_df$X <- NULL
 
 df_out <- merge(x = pest_df, y = field_data, all.x = T, by = c("Sample.ID.1"))
 
-write.csv(df_out, "vbl_pesticide_results_2023_plant.csv")
+write.csv(df_out, "data/clean_data/vbl_pesticide_results_2023_plant.csv")
 
 
 
@@ -122,20 +122,6 @@ write.csv(df_out, "vbl_pesticide_results_2023_plant.csv")
 
 
 
-
-
-# Cornell Results to long form 
-pest_df_long <- melt(pest_df, 
-                     id.vars = c("File.Name", "Client.ID1", "Client.ID2", "Mass..g.", "scale"))
-
-# changing column names for coding clarity
-colnames(pest_df_long) # original column names
-pest_df_long_colnames <- c("file_name", "client_ID1", "client_ID2", "mass_g", "scale", "pesticide_name", "value")
-
-colnames(pest_df_long) <- pest_df_long_colnames
-
-# show positive samples
-detections2021 <- pest_df_long[!is.na(pest_df_long$value), ]
 
 
 

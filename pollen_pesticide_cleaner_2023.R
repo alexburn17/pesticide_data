@@ -95,7 +95,7 @@ LS_df <- limit_finder(df = LS_df, search = ">ULOQ", lookup = LS_lookup)
 
 df_out <- merge(x = LS_df, y = field_data, all.x = T, by = c("Sample.ID.1"))
 
-write.csv(df_out, "vbl_pesticide_results_2023_pollen.csv")
+write.csv(df_out, "data/clean_data/vbl_pesticide_results_2023_pollen.csv")
 
 
 
@@ -107,72 +107,6 @@ write.csv(df_out, "vbl_pesticide_results_2023_pollen.csv")
 
 
 
-
-
-
-
-
-# Cornell Results to long form 
-pest_df_long <- melt(pest_df, 
-                     id.vars = c("Date.collected", "Beekeeper","Sample.ID.1", "Sample.ID.2", "Mass..g."))
-
-# changing column names 
-pest_df_long_colnames <- c("date", "beekeeper", "sample" ,"sample_type", "mass", "pesticide_name", "value")
-
-# add column names
-colnames(pest_df_long) <- pest_df_long_colnames
-
-# show positive samples
-detections2022 <- pest_df_long[!is.na(pest_df_long$value), ]
-
-
-
-
-
-
-
-
-
-
-
-
-########################################################################################################
-###############################  Create A Table  #######################################################
-########################################################################################################
-
-# remove value as NAs
-pest_df_long_Clean <- pest_df_long[!is.na(pest_df_long$value),]
-
-# select based on "Plant Tissue", "Pollen (trap)"
-pest2022 <- pest_df_long_Clean[pest_df_long_Clean$sample_type %in% c("Plant Tissue", "Pollen (trap)"),]
-
-
-pest_summary <- pest2022 %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(sample_type, pesticide_name) %>% # pick variables to group by
-  summarise(
-
-    n = length(value),
-    
-  ) 
-
-
-
-pest_summary_DF <- pest2022 %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(sample_type, sample) %>% # pick variables to group by
-  summarise(
-    
-    n = length(value),
-    
-  ) 
-
-
-
-pest_summary_DF %>%
-  group_by(sample_type) %>%
-  summarise(
-    mean = mean(n),
-  )
-  
 
 
 
