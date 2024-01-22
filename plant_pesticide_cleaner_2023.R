@@ -105,6 +105,9 @@ pest_df$scale <- ifelse(pest_df$Sample.Weight..g. < 1, "small", "large")
 #getting rid of column "X'
 pest_df$X <- NULL
 
+table(pest_df$Sample.ID.1)
+
+
 
 df_out <- merge(x = pest_df, y = field_data, all.x = T, by = c("Sample.ID.1"))
 

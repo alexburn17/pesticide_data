@@ -2,6 +2,7 @@
 # P. Alexander Burnham and Samantha A. Alger
 # 19 January 2023
 
+
 library(tidyverse)
 library(dplyr)
 library(ggplot2)
@@ -70,6 +71,7 @@ plant23_numeric <- return_to_numeric(plant23)
 pollen23_numeric <- return_to_numeric(pollen23)
 
 
+
 # Begin figures and analyses here...
 #############################################################################
 #fullData <- dplyr::bind_rows(pest21_numeric, pest22_numeric, pollen23_numeric, plant23_numeric)
@@ -81,16 +83,20 @@ pest_df_long22 <- melt(pest22_numeric,
                                  "beekeeper", "yard_name", "vt_township", "latitude", "longitude"))
 
 #remove column with confusing date
-pollen23_numeric <- select(pollen23_numeric, -X, -Sample.ID.3)
-plant23_numeric <- select(plant23_numeric, -X, -Sample.ID.3)
+pollen23_numeric <- select(pollen23_numeric, -X)
+plant23_numeric <- select(plant23_numeric, -X)
 
 pollen_df_long23 <- melt(pollen23_numeric, 
                        id.vars = c("Sample.ID.1", "Raw.File.Name", "Batch.ID", "Sample.ID.2", "Sample.Weight..g.", "Date_collected", "Year_collected", 
-                                   "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Notes", "Row_crop_site"))
+                                   "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Plant.Species", "Notes", "Row_crop_site"))
 
 plant_df_long23 <- melt(plant23_numeric, 
-                         id.vars = c("Sample.ID.1", "Raw.File.Name", "Batch.ID", "Sample.ID.2", "Sample.Weight..g.", "Date_collected", "Year_collected", 
-                                     "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Notes", "Row_crop_site", "scale"))
+                         id.vars = c("Sample.ID.1", "Raw.File.Name", "Batch.ID", "Sample.ID.2", "Sample.ID.3", "Sample.Weight..g.", "Date_collected", "Year_collected", 
+                                     "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Plant.Species", "Notes", "Row_crop_site", "scale"))
+
+
+x <- plant_df_long23[plant_df_long23$variable == "Clothianidin",]
+x[!is.na(x$value),]
 
 # rename columns
 names(pollen_df_long23)[names(pollen_df_long23) == 'variable'] <- 'pesticide'
@@ -115,11 +121,15 @@ plants2023 <- plant_df_long23[plant_df_long23$Sample_Type == "Plant", ]
 detections2023pollen <- pollen2023[!is.na(pollen2023$pest_amount), ]
 detections2023plants <- plants2023[!is.na(plants2023$pest_amount), ]
 
+
 # number of detections in pollen by chemical
 pollen_count <- detections2023pollen %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
   group_by(pesticide) %>% # pick variables to group by
   summarise(
     n = length(pest_amount),
+    mean = mean(pest_amount, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T)
   ) 
 
 # number of detections in plants by chemical
@@ -127,7 +137,133 @@ plant_count <- detections2023plants %>% # operate on the dataframe (ds_2021) and
   group_by(pesticide) %>% # pick variables to group by
   summarise(
     n = length(pest_amount),
+    mean = mean(pest_amount, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T)
   ) 
+
+#remove 'Soy bloom' and 'Corn tassel' from plant data
+plants2023NoCrops <- detections2023plants[!detections2023plants$Plant.Species == "corn tassel", ]
+plants2023NoCrops <- plants2023NoCrops[!plants2023NoCrops$Plant.Species == "soy bloom", ]
+
+# number of detections in plants by chemical
+plant_count_noCorn <- plants2023NoCrops %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(pesticide) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+    mean = mean(pest_amount, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T)
+  ) 
+
+
+# create planting window var
+pollen2023$plantingWindow <- ifelse(month(pollen2023$Date_collected) == 5, "Planting Window", "After Planting")
+
+
+# only neonics
+neonic <- filter(pollen2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
+neonic <- neonic[!neonic$Row_crop_site=="?",]
+
+#only neonics for plants
+neonicplants <- filter(plants2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
+
+# factor and change factor level order
+neonic$plantingWindow <- factor(neonic$plantingWindow, levels = c("Planting Window", "After Planting"))
+neonic$Row_crop_site <- factor(neonic$Row_crop_site, levels = c("Y", "N"))
+
+# replace NA with 0
+neonic$pest_amount[is.na(neonic$pest_amount)] <- 0
+
+
+# find samples with neonics
+neo_sum <- neonic %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Batch.ID, Row_crop_site) %>% # pick variables to group by
+  summarise(
+    n = sum(pest_amount, na.rm = T),
+  ) 
+
+# calculate neonic presence absence
+neo_sum$neoPres <- ifelse(neo_sum$n > 0, 1, 0)
+percentSamplesNeo <- sum(neo_sum$neoPres)/length(neo_sum$neoPres) * 100
+neo_sum_Y <- neo_sum[neo_sum$Row_crop_site == "Y",]
+percentInRowCropNeo <- sum(neo_sum_Y$neoPres)/length(neo_sum_Y$neoPres) * 100
+
+##############################################################################
+# Pollen Figures
+##############################################################################
+
+
+CloThi <- filter(neonic, pesticide == "Clothianidin"| pesticide == "Thiamethoxam")
+
+
+# find samples with neonics
+cloThi_sum <- CloThi %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Batch.ID, Row_crop_site, plantingWindow) %>% # pick variables to group by
+  summarise(
+    ppb = sum(pest_amount, na.rm = T),
+  ) 
+
+
+# grouped boxplot
+ggplot(cloThi_sum, aes(x=plantingWindow, y=ppb, fill=Row_crop_site)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
+  ylab("THIX + CLO (ppb)") + # y axis label
+  xlab("Sampling Period") + # x axis label
+  labs(fill = "Row Crop Present:")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A"))
+
+
+# grouped boxplot
+ggplot(neonic, aes(x=plantingWindow, y=pest_amount, fill=Row_crop_site)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("Sampling Period") + # x axis label
+  labs(fill = "Row Crop Present:")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A")) 
+
+
+
+# grouped boxplot
+ggplot(neonic, aes(x=Row_crop_site, y=pest_amount, fill=pesticide)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = pesticide), size = 5, shape = 21, position = position_jitterdodge(jitter.width = 4, jitter.height = .1)) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("Row Crop Present") + # x axis label
+  labs(fill = "Neonicotinoids:")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
+
+
+
+
+
+
+
+
+
+#Violet: #9E519F
+#Purple: #5C4FA1
+#Blue: #5071A0
+#Teal: #519E9A
+#Green: #619B50
+#Gold: #B6A331
+#Orange: #E77624
+#Red: #EE2E27
+
+
+
+
 
 
 
@@ -169,7 +305,7 @@ pest_summary_DF %>%
     mean = mean(n),
   )
 
-
+x <- neonic[!is.na(neonic$pest_amount),]
 
 
 

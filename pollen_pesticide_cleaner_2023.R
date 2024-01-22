@@ -5,6 +5,7 @@ library(tidyverse)
 library(dplyr)
 library(ggplot2)
 library(reshape2)
+library(lubridate)
 
 setwd("~/Documents/GitHub/pesticide_data")
 
@@ -86,14 +87,18 @@ LS_df <- limit_finder(df = LS_df, search = ">ULOQ", lookup = LS_lookup)
 
 
 
+# make date object
+field_data$Date_collected <- as.Date(x = field_data$Date_collected, format = "%d-%b")
+year(field_data$Date_collected) <- 2023
+LS_df$Sample.ID.3 <- as.Date(x = LS_df$Sample.ID.3, format = "%m/%d/%y")
+
+# change column name before merge
+names(LS_df)[names(LS_df) == 'Sample.ID.3'] <- 'Date_collected'
 
 
 
 
-
-
-
-df_out <- merge(x = LS_df, y = field_data, all.x = T, by = c("Sample.ID.1"))
+df_out <- merge(x = LS_df, y = field_data, all.x = T, by = c("Sample.ID.1", "Date_collected"))
 
 write.csv(df_out, "data/clean_data/vbl_pesticide_results_2023_pollen.csv")
 
