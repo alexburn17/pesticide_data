@@ -95,8 +95,8 @@ plant_df_long23 <- melt(plant23_numeric,
                                      "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Plant.Species", "Notes", "Row_crop_site", "scale"))
 
 
-x <- plant_df_long23[plant_df_long23$variable == "Clothianidin",]
-x[!is.na(x$value),]
+#x <- plant_df_long23[plant_df_long23$variable == "Clothianidin",]
+#x[!is.na(x$value),]
 
 # rename columns
 names(pollen_df_long23)[names(pollen_df_long23) == 'variable'] <- 'pesticide'
@@ -113,9 +113,15 @@ names(plant_df_long23)[names(plant_df_long23) == 'value'] <- 'pest_amount'
 pollen_df_long23 <- pollen_df_long23[!pollen_df_long23$Beekeeper == "Frederick Dunn", ]
 plant_df_long23 <- plant_df_long23[!plant_df_long23$Sample_Type == "Frederick Dunn", ]
 
+length(table(plant_df_long23$Batch.ID))
+
+
+
 # make sure only plant and pollen data are used
 pollen2023 <- pollen_df_long23[pollen_df_long23$Sample_Type == "Pollen", ]
 plants2023 <- plant_df_long23[plant_df_long23$Sample_Type == "Plant", ]
+
+
 
 # show positive samples
 detections2023pollen <- pollen2023[!is.na(pollen2023$pest_amount), ]
@@ -132,6 +138,9 @@ pollen_count <- detections2023pollen %>% # operate on the dataframe (ds_2021) an
     max = max(pest_amount, na.rm = T)
   ) 
 
+sum(pollen_count$n) #number of detections
+length(pollen_count$n) #number of pesticides
+
 # number of detections in plants by chemical
 plant_count <- detections2023plants %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
   group_by(pesticide) %>% # pick variables to group by
@@ -146,7 +155,7 @@ plant_count <- detections2023plants %>% # operate on the dataframe (ds_2021) and
 plants2023NoCrops <- detections2023plants[!detections2023plants$Plant.Species == "corn tassel", ]
 plants2023NoCrops <- plants2023NoCrops[!plants2023NoCrops$Plant.Species == "soy bloom", ]
 
-# number of detections in plants by chemical
+# number of detections in plants by chemical (soy and corn excluded)
 plant_count_noCorn <- plants2023NoCrops %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
   group_by(pesticide) %>% # pick variables to group by
   summarise(
@@ -155,6 +164,8 @@ plant_count_noCorn <- plants2023NoCrops %>% # operate on the dataframe (ds_2021)
     min = min(pest_amount, na.rm = T),
     max = max(pest_amount, na.rm = T)
   ) 
+plant_count_noCorn
+# percentage of plants with neonics, excluding soy and corn (I think only CLOTH was found on plants)
 
 
 # create planting window var
@@ -163,10 +174,13 @@ pollen2023$plantingWindow <- ifelse(month(pollen2023$Date_collected) == 5, "Plan
 
 # only neonics
 neonic <- filter(pollen2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
-neonic <- neonic[!neonic$Row_crop_site=="?",]
 
 #only neonics for plants
 neonicplants <- filter(plants2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
+
+#remove 'Soy bloom' and 'Corn tassel' from plant data
+neonicPlants2023NoCrops <- neonicplants[!neonicplants$Plant.Species == "corn tassel", ]
+neonicPlants2023NoCrops <- neonicPlants2023NoCrops[!neonicPlants2023NoCrops$Plant.Species == "soy bloom", ]
 
 # factor and change factor level order
 neonic$plantingWindow <- factor(neonic$plantingWindow, levels = c("Planting Window", "After Planting"))
@@ -183,11 +197,35 @@ neo_sum <- neonic %>% # operate on the dataframe (ds_2021) and assign to new obj
     n = sum(pest_amount, na.rm = T),
   ) 
 
-# calculate neonic presence absence
+neo_sumPlants <- neonicPlants2023NoCrops %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Batch.ID, Row_crop_site) %>% # pick variables to group by
+  summarise(
+    n = sum(pest_amount, na.rm = T),
+  ) 
+
+
+
+# calculate neonic presence absence for pollen samples
 neo_sum$neoPres <- ifelse(neo_sum$n > 0, 1, 0)
 percentSamplesNeo <- sum(neo_sum$neoPres)/length(neo_sum$neoPres) * 100
+percentSamplesNeo
 neo_sum_Y <- neo_sum[neo_sum$Row_crop_site == "Y",]
 percentInRowCropNeo <- sum(neo_sum_Y$neoPres)/length(neo_sum_Y$neoPres) * 100
+sum(neo_sum_Y$neoPres)
+length(neo_sum_Y$neoPres)
+percentInRowCropNeo
+
+# calculate neonic presence absence for plant samples
+neo_sumPlants$neoPres <- ifelse(neo_sumPlants$n > 0, 1, 0)
+percentSamplesNeoPlants <- sum(neo_sumPlants$neoPres)/length(neo_sumPlants$neoPres) * 100
+percentSamplesNeoPlants
+sum(neo_sumPlants$neoPres)
+length(neo_sumPlants$neoPres)
+neo_sum_Yplants <- neo_sumPlants[neo_sumPlants$Row_crop_site == "Y",]
+percentInRowCropNeoPlants <- sum(neo_sum_Yplants$neoPres)/length(neo_sum_Yplants$neoPres) * 100
+percentInRowCropNeoPlants
+
+
 
 ##############################################################################
 # Pollen Figures

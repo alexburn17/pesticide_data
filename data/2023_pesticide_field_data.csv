@@ -106,7 +106,7 @@ Dunn 4,Plant,14-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.0819
 Dunn 5,Plant,14-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,4.3,goldenrod,"Golden Rod w/in 10 yds of corn field, bees on blossoms",Y
 Dunn 6,Pollen,5-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,7.7,NA,Same hive as Dunn 1,?
 Dunn 7,Pollen,8-Aug,2023,1,Frederick Dunn,The Way to Bee,"Wattsburg, PA",42.08193,-79.833244,8.7,NA,Same hive as Dunn 2,?
-Alger 53,Pollen,13-Sep,2023,1,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,2.9,NA,Only hive with new pollen during sampling period,?
+Alger 53,Pollen,13-Sep,2023,1,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,2.9,NA,Only hive with new pollen during sampling period,Y
 Alger 54,Plant,8-Sep,2023,N/A,Mike Palmer,Boulerice Palmer,Swanton,44.879938,-73.075525,5.8,goldenrod,Goldenrod  ,Y
 Alger 55,Plant,10-Sep,2023,N/A,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,5.8,ny aster,NY Aster,Y
 Alger 56,Plant,10-Sep,2023,N/A,Mike Palmer,Allard Palmer,St. Albans Town,44.809611,-73.162286,5.9,goldenrod,Goldenrod,Y
@@ -125,8 +125,8 @@ Alger 63,Plant,10-Sep,2023,N/A,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.
 Alger 64,Plant,10-Sep,2023,N/A,Mike Palmer,Boulerice Palmer,Swanton,44.879938,-73.075525,5.6,goldenrod,Goldenrod,Y
 Alger 65,Plant,10-Sep,2023,N/A,Mike Palmer,Fortin Palmer,Highgate,44.983089,-73.08137,5.7,goldenrod,Goldenrod,Y
 Alger 66,Plant,10-Sep,2023,N/A,Mike Palmer,Ferland Palmer,Highgate,44.948247,-73.082924,5.4,goldenrod,Goldenrod,Y
-Braman 2,Bees,10-Oct,2023,N/A,Bianca Braman,Adams Turkey Farm 1,Westford,44.5891136,-73.0566127,3.1,NA,"Dead bees at entrance, twitching bees under hive cover",?
-Braman 4,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 1,Milton,44.675881,-73.117474,4.2,NA,"Dead bees at entrance, twitching bees under hive cover",?
-Braman 5,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 2,Milton,44.675881,-73.117474,2.2,NA,"Dead bees at entrance, twitching bees under hive cover, strong colony otherwise, lots of black bees",?
-Braman 6,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 3,Milton,44.675881,-73.117474,2.9,NA,"Dead bees at entrance, twitching bees under hive cover, queenless",?
+Braman 2,Bees,10-Oct,2023,N/A,Bianca Braman,Adams Turkey Farm 1,Westford,44.5891136,-73.0566127,3.1,NA,"Dead bees at entrance, twitching bees under hive cover",N
+Braman 4,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 1,Milton,44.675881,-73.117474,4.2,NA,"Dead bees at entrance, twitching bees under hive cover",N
+Braman 5,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 2,Milton,44.675881,-73.117474,2.2,NA,"Dead bees at entrance, twitching bees under hive cover, strong colony otherwise, lots of black bees",N
+Braman 6,Bees,10-Oct,2023,N/A,Bianca Braman,Henderson 3,Milton,44.675881,-73.117474,2.9,NA,"Dead bees at entrance, twitching bees under hive cover, queenless",N
 Achilles 1,Pollen,6-Oct,2023,2,Cheryl Achilles,Briar's Honey Patch,Colchester,44.555776,-73.136709,3.3,NA,,N
