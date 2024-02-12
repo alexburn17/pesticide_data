@@ -23,6 +23,16 @@ pest21 <- read.csv("data/clean_data/vbl_pesticide_results_2021.csv", header = TR
 pest22 <- read.csv("data/clean_data/vbl_pesticide_results_2022.csv", header = TRUE, 
                   stringsAsFactors = FALSE)
 
+crops <- read.csv("data/vbl_crop_properties_2021_2023.csv", header = TRUE, 
+                   stringsAsFactors = FALSE)
+
+# remove unneeded cols
+crops <- select(crops, -result_id, -original_id, -sample_id_2, -sample_id_3, -sample_mass_g, 
+       -other_mass_g, -sample_type, -date_collected, -year_collected, 
+       -result_date, -hive_count, -yard_name, -vt_township)
+
+pollen23 <- merge(x = pollen23, y = crops, all.x = T, by = "Batch.ID")
+
 
 
 #################################################################
@@ -285,7 +295,7 @@ ggplot(neonic, aes(x=Row_crop_site, y=pest_amount, fill=pesticide)) +
 
 
 
+pollen23
 
-
-
+boxplot(pollen23$Corn~pollen23$Row_crop_site)
 
