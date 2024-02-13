@@ -31,6 +31,10 @@ crops <- select(crops, -result_id, -original_id, -sample_id_2, -sample_id_3, -sa
        -other_mass_g, -sample_type, -date_collected, -year_collected, 
        -result_date, -hive_count, -yard_name, -vt_township)
 
+crops$row_crop_cont <- crops$Corn + crops$Soybeans
+
+crops <- select(crops, Batch.ID, row_crop_cont)
+
 pollen23 <- merge(x = pollen23, y = crops, all.x = T, by = "Batch.ID")
 
 
@@ -98,7 +102,7 @@ plant23_numeric <- select(plant23_numeric, -X)
 
 pollen_df_long23 <- melt(pollen23_numeric, 
                        id.vars = c("Sample.ID.1", "Raw.File.Name", "Batch.ID", "Sample.ID.2", "Sample.Weight..g.", "Date_collected", "Year_collected", 
-                                   "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Plant.Species", "Notes", "Row_crop_site"))
+                                   "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Plant.Species", "Notes", "Row_crop_site", "row_crop_cont"))
 
 plant_df_long23 <- melt(plant23_numeric, 
                          id.vars = c("Sample.ID.1", "Raw.File.Name", "Batch.ID", "Sample.ID.2", "Sample.ID.3", "Sample.Weight..g.", "Date_collected", "Year_collected", 
@@ -293,9 +297,23 @@ ggplot(neonic, aes(x=Row_crop_site, y=pest_amount, fill=pesticide)) +
   scale_fill_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
 
 
+ggplot(neonic, aes(x=row_crop_cont, y=pest_amount, color=pesticide)) +
+  geom_point(size=4) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("% Row Crop Cover") + # x axis label
+  labs(color = "Neonicotinoids:") +
+  theme_minimal(base_size = 17) +
+  theme(legend.position = c(.85,.8),
+      legend.text = element_text(size=17)) +
+  geom_smooth(method='lm') +
+  scale_color_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
 
 
-pollen23
+x <- lm(data = neonic, pest_amount ~ row_crop_cont * pesticide)
+Anova(x)
 
-boxplot(pollen23$Corn~pollen23$Row_crop_site)
+
+table(neonic$pesticide)
+
+boxplot(pollen23$row_crop_cont~pollen23$Row_crop_site)
 
