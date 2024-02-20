@@ -33,7 +33,7 @@ crops <- select(crops, -result_id, -original_id, -sample_id_2, -sample_id_3, -sa
 
 crops$row_crop_cont <- crops$Corn + crops$Soybeans
 
-crops <- select(crops, Batch.ID, row_crop_cont)
+crops <- select(crops, Batch.ID, row_crop_cont, Corn)
 
 pollen23 <- merge(x = pollen23, y = crops, all.x = T, by = "Batch.ID")
 
@@ -102,7 +102,7 @@ plant23_numeric <- select(plant23_numeric, -X)
 
 pollen_df_long23 <- melt(pollen23_numeric, 
                        id.vars = c("Sample.ID.1", "Raw.File.Name", "Batch.ID", "Sample.ID.2", "Sample.Weight..g.", "Date_collected", "Year_collected", 
-                                   "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Plant.Species", "Notes", "Row_crop_site", "row_crop_cont"))
+                                   "Beekeeper", "Yard_name", "Vt_township", "Latitude", "Longitude", "Sample_Type", "X..hives", "Weight.g.", "Plant.Species", "Notes", "Row_crop_site", "row_crop_cont", "Corn"))
 
 plant_df_long23 <- melt(plant23_numeric, 
                          id.vars = c("Sample.ID.1", "Raw.File.Name", "Batch.ID", "Sample.ID.2", "Sample.ID.3", "Sample.Weight..g.", "Date_collected", "Year_collected", 
@@ -315,5 +315,7 @@ Anova(x)
 
 table(neonic$pesticide)
 
-boxplot(pollen23$row_crop_cont~pollen23$Row_crop_site)
+boxplot(pollen23$Corn~pollen23$Row_crop_site)
 
+
+hist(neonic$Corn)
