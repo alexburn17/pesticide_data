@@ -1,0 +1,60 @@
+"","Sample.ID.1","Batch.ID","Beekeeper","Yard_name","Date_collected","detections"
+"1","Alger 7","SM-SA_026","Mike Palmer","Decker Palmer","2023-05-19",16
+"2","Alger 11","SM-SA_028","Mike Palmer","Allard Palmer","2023-05-19",12
+"3","Alger 5","SM-SA_126","Mike Palmer","Yandow Palmer","2023-05-19",12
+"4","Alger 12","SM-SA_029","Mike Palmer","Ferland Palmer","2023-05-19",11
+"5","Alger 10","SM-SA_027","Mike Palmer","Boulerice Palmer","2023-05-19",10
+"6","Alger 20","SM-SA_036","Mike Palmer","Ferland Palmer","2023-07-29",10
+"7","Alger 13","SM-SA_030","Chas Mraz","Hort farm-CVA","2023-05-27",9
+"8","Lasly 1","SM-SA_010","Jessi Lasly","Lasly homestead","2023-05-12",9
+"9","Mraz 5","SM-SA_022","Curtis Mraz","Wales","2023-05-18",9
+"10","Rath 3","SM-SA_013","Jack Rath","Home Yard ","2023-05-20",9
+"11","Putnam 1","SM-SA_008","Fred Putnam Jr.","Putnam home apiary","2023-05-19",8
+"12","Alger 16","SM-SA_033","Mike Palmer","Decker Palmer","2023-08-04",7
+"13","Braman 1","SM-SA_003","Bianca Braman","Belrose","2023-06-05",7
+"14","Munkres 1","SM-SA_002","Andrew Munkres","Old Vittum","2023-05-22",7
+"15","Alger 4","SM-SA_025","Mike Palmer","Fortin Palmer","2023-05-19",6
+"16","Deemer 1","SM-SA_001","Kathy Deemer","Bee Tender Farm","2023-05-18",6
+"17","Mraz 2","SM-SA_019","Curtis Mraz","Berry Farm","2023-05-10",6
+"18","Mraz 4","SM-SA_021","Curtis Mraz","Wales","2023-05-18",6
+"19","Rainville 1","SM-SA_005","Eric Rainville","Cider Bees","2023-05-09",6
+"20","Wolfe 1","SM-SA_004","Julie Wolfe","Williston Wolfe Apiary ","2023-05-14",6
+"21","Achilles 3","SM-SA_016","Rob & Cheryl Achilles","Briar's Honey Patch","2023-05-15",5
+"22","Alger 17","SM-SA_034","Mike Palmer","Allard Palmer","2023-08-04",5
+"23","Alger 19","SM-SA_035","Mike Palmer","Boulerice Palmer","2023-08-04",5
+"24","Alger 21","SM-SA_037","Mike Palmer","Allard Palmer","2023-08-01",5
+"25","Alger 28","SM-SA_038","Mike Palmer","Boulerice Palmer","2023-08-08",5
+"26","Alger 30","SM-SA_040","Mike Palmer","Fortin Palmer","2023-08-08",5
+"27","Alger 32","SM-SA_042","Mike Palmer","Yandow Palmer","2023-08-08",5
+"28","Battaglini 1","SM-SA_006","Jeff Battaglini","Lesley","2023-05-25",5
+"29","Mraz 1","SM-SA_018","Curtis Mraz","Berry Farm","2023-05-10",5
+"30","Mraz 3","SM-SA_020","Curtis Mraz","Wales","2023-05-10",5
+"31","Mraz 6","SM-SA_023","Curtis Mraz","Chas's House","2023-05-23",5
+"32","Rainville 1","SM-SA_048","Eric Rainville","Cider Bees","2023-08-06",5
+"33","Alger 31","SM-SA_041","Mike Palmer","Allard Palmer","2023-08-08",4
+"34","Alger 34 ","SM-SA_044","Chas Mraz","UVM Horticulture Farm","2023-08-04",4
+"35","Bowers 1 ","SM-SA_049","Anne Bowers","N/A","2023-08-07",4
+"36","Braman 1","SM-SA_046","Bianca Braman","Belrose","2023-08-10",4
+"37","Deemer 2","SM-SA_051","Kathy Deemer","Bee Tender Farm","2023-07-31",4
+"38","Mraz 7","SM-SA_024","Curtis Mraz","Gov't House","2023-05-24",4
+"39","Putnam 2","SM-SA_009","Fred Putnam Jr.","Putnam Sudbury apiary","2023-05-19",4
+"40","Putnam 3","SM-SA_055","Fred Putnam Jr.","Putnam Home Apiary","2023-09-04",4
+"41","Rath 1","SM-SA_012","Jack Rath","IVA Berry Farm","2023-05-13",4
+"42","Achilles 1","SM-SA_014","Rob & Cheryl Achilles","Briar's Honey Patch","2023-05-10",3
+"43","Achilles 1","SM-SA_052","Cheryl Achilles","Briar's Honey Patch","2023-10-06",3
+"44","Achilles 2","SM-SA_015","Rob & Cheryl Achilles","Briar's Honey Patch","2023-05-13",3
+"45","Achilles 4","SM-SA_017","Rob & Cheryl Achilles","Briar's Honey Patch","2023-05-18",3
+"46","Alger 14","SM-SA_031","Mike Palmer","Fortin Palmer","2023-08-04",3
+"47","Alger 29","SM-SA_039","Mike Palmer","Ferland Palmer","2023-08-08",3
+"48","Alger 33","SM-SA_043","Mike Palmer","Decker Palmer","2023-08-08",3
+"49","Alger 53","SM-SA_045","Mike Palmer","Fortin Palmer","2023-09-13",3
+"50","Baczewski 2","SM-SA_059","Rebecca Baczewski","Home","2023-07-26",3
+"51","Alger 15","SM-SA_032","Mike Palmer","Ferland Palmer","2023-08-04",2
+"52","Baczewski 1","SM-SA_007","Rebecca Baczewski","Home","2023-05-10",2
+"53","Putnam 6","SM-SA_058","Fred Putnam Jr.","Putnam Home Apiary","2023-08-10",2
+"54","Rath 4","SM-SA_053","Jack Rath","Home Yard ","2023-08-08",2
+"55","Rath 6","SM-SA_054","Jack Rath","Liebigs Berry","2023-08-06",2
+"56","Battaglini 2","SM-SA_050","Jeff Battaglini","Lesley","2023-08-10",1
+"57","Lane 1","SM-SA_011","Sandy & Peter Lane",NA,"2023-05-13",1
+"58","Putnam 4","SM-SA_056","Fred Putnam Jr.","Putnam Sudbury Apiart","2023-09-10",1
+"59","Putnam 5","SM-SA_057","Fred Putnam Jr.","Putnam Sudbury Apiary","2023-08-13",1
