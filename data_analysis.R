@@ -270,8 +270,6 @@ percentInRowCropNeoPlants
 ##############################################################################
 
 neonic$cornPres <- ifelse(neonic$Corn > 0.05, "High Corn", "Low Corn")
-
-
 CloThi <- filter(neonic, pesticide == "Clothianidin"| pesticide == "Thiamethoxam")
 
 
@@ -327,12 +325,6 @@ ggplot(neonic, aes(x=Row_crop_site, y=pest_amount, fill=pesticide)) +
 
 
 
-
-
-
-
-
-
 neonic_tc <- neonic[neonic$pesticide == "Thiamethoxam" | neonic$pesticide == "Clothianidin",]
 
 ggplot(neonic_tc, aes(x=Corn, y=pest_amount, color=pesticide)) +
@@ -369,7 +361,6 @@ Anova(x)
 # REPEAT ABOVE FIGURE WITH ANALYTICAL CORN VALUES
 
 
-
 # find samples with neonics
 cloThi_sum <- CloThi %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
   group_by(Batch.ID, cornPres, plantingWindow) %>% # pick variables to group by
@@ -404,7 +395,6 @@ ggplot(neonic, aes(x=plantingWindow, y=pest_amount, fill=cornPres)) +
   scale_fill_manual(values = c("#9E519F","#519E9A")) 
 
 
-
 # grouped boxplot
 ggplot(neonic, aes(x=cornPres, y=pest_amount, fill=pesticide)) + 
   geom_boxplot(size=1, outlier.shape = NA) +
@@ -418,17 +408,12 @@ ggplot(neonic, aes(x=cornPres, y=pest_amount, fill=pesticide)) +
   scale_fill_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
 
 
-
-
 # beekeeper vs corn data
 ggplot(pollen23[!pollen23$Row_crop_site=="?",], aes(x=Row_crop_site, y=Corn)) + 
   geom_boxplot(size=1, outlier.shape = NA) +
   ylab("% Corn Cover") + # y axis label
   xlab("Beekeeper Row Crop Classification") + # x axis label
   theme_minimal(base_size = 17) 
-
-
-
 
 
 # chemical richness
@@ -457,10 +442,63 @@ ggplot(pollen_richness, aes(x=corn, y=n, color=plantingWindow)) +
   scale_color_manual(values = c("#5071A0", "#E77624"))
 
 
+
+
+########################################################################################################
+###############################  Plants Figures  #######################################################
+########################################################################################################
+
+# factor and change factor level order
+detections2023plants$date <- as.Date(detections2023plants$Date_collected, format = "%d-%b")
+detections2023plants$plantingWindow <- ifelse(month(detections2023plants$date) == 5, "Planting Window", "After Planting")
+detections2023plants$plantingWindow <- factor(detections2023plants$plantingWindow, levels = c("Planting Window", "After Planting"))
+
+# mark neonics
+detections2023plants$type <- ifelse(detections2023plants$pesticide == "Clothianidin"| detections2023plants$pesticide == 'Imidacloprid' | detections2023plants$pesticide == "Acetamiprid" | detections2023plants$pesticide == "Thiamethoxam", "Neonic.", "Other")
+
+
+# chemical richness
+plant_richness <- detections2023plants %>% # operate on the dataframe (ds_2021) 
+  group_by(Plant.Species, type, pesticide) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+    mean = mean(pest_amount, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T)
+  ) 
+
+nums <- detections2023plants %>% # operate on the dataframe (ds_2021) 
+  group_by(Plant.Species) %>% # pick variables to group by
+  summarise(
+    max = max(pest_amount),
+  ) 
+
+
+# detection and load of pesticides on flowers
+ggplot(plant_richness) +
+  geom_bar( aes(x=Plant.Species, y=n, fill=type), stat="identity") +
+  theme_classic(base_size = 18) +
+  ylab("Number of Pesticide Detections") + # y axis label
+  xlab(NULL) + # x axis label
+  labs(fill = NULL) +
+  theme(legend.position = c(.8,.85),
+        legend.text = element_text(size=18)) +
+  scale_y_continuous(
+    sec.axis = sec_axis(~.*4, name = "Average Detected (ppb)")) +
+  scale_fill_manual(values = c("#E77624", "#519E9A")) +
+  scale_x_discrete(guide = guide_axis(angle = 45)) +
+  expand_limits(y = c(0, 40)) +
+  annotate(geom = "point", x=c(1:9), y=(nums$max/4), color="#9E519F", shape = 18, size = 9) +
+  theme( axis.line.y.right = element_line(color = "#9E519F"), 
+         axis.ticks.y.right = element_line(color = "#9E519F"),
+         axis.text.y.right = element_text(color = "#9E519F"),
+         axis.title.y.right = element_text(color = "#9E519F"))
+
+
+
 ########################################################################################################
 ###############################  Create A Table  #######################################################
 ########################################################################################################
-
 
 
 
