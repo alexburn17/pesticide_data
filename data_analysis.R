@@ -404,6 +404,15 @@ ggplot(neonic, aes(x=cornPres, y=pest_amount, fill=pesticide)) +
 ###############################  Create A Table  #######################################################
 ########################################################################################################
 
+
+
+
+tosi <- read.csv("data/TosiLethal.csv", header = TRUE, 
+                  stringsAsFactors = FALSE, skip = 1)
+class <- select(tosi, Pesticide.name, Pesticide.type)
+names(class)[1] <- "pesticide"
+
+
 # remove value as NAs
 pollen2023_Pos <- pollen2023[!is.na(pollen2023$pest_amount),]
 
@@ -414,41 +423,14 @@ pest_summary23 <- pollen2023_Pos %>% # operate on the dataframe (ds_2021) and as
   summarise(
     
     detections = length(pest_amount),
-    max_ppb = mean(pest_amount),
-    
-  ) 
-
-#write.csv(pest_summary23, "pest_summary23.csv")
-
-pest_summary_DF <- pest2022 %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(sample_type, sample) %>% # pick variables to group by
-  summarise(
-    
-    n = length(value),
+    max_ppb = max(pest_amount),
     
   ) 
 
 
-
-pest_summary_DF %>%
-  group_by(sample_type) %>%
-  summarise(
-    mean = mean(n),
-  )
+pest_summary23 <- merge(x = pest_summary23, y = class, all.x = T, by = "pesticide")
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+write.csv(pest_summary23, "pest_summary23.csv")
 
