@@ -27,6 +27,11 @@ pest22 <- read.csv("data/clean_data/vbl_pesticide_results_2022.csv", header = TR
 crops <- read.csv("data/vbl_crop_properties_2021_2023.csv", header = TRUE, 
                    stringsAsFactors = FALSE)
 
+# remove Dunn (not in VT)
+pollen23 <- pollen23[!pollen23$Beekeeper == "Frederick Dunn", ]
+plant23 <- plant23[!plant23$Sample_Type == "Frederick Dunn", ]
+
+
 # remove unneeded cols
 crops <- dplyr::select(crops, -result_id, -original_id, -sample_id_2, -sample_id_3, -sample_mass_g, 
        -other_mass_g, -sample_type, -date_collected, -year_collected, 
@@ -124,9 +129,6 @@ names(plant_df_long23)[names(plant_df_long23) == 'value'] <- 'pest_amount'
 # show positive samples
 #detections2022 <- pest_df_long22[!is.na(pest_df_long22$value), ]
 
-# remove Dunn
-pollen_df_long23 <- pollen_df_long23[!pollen_df_long23$Beekeeper == "Frederick Dunn", ]
-plant_df_long23 <- plant_df_long23[!plant_df_long23$Sample_Type == "Frederick Dunn", ]
 
 length(table(plant_df_long23$Batch.ID))
 
@@ -136,9 +138,16 @@ length(table(plant_df_long23$Batch.ID))
 pollen2023 <- pollen_df_long23[pollen_df_long23$Sample_Type == "Pollen", ]
 plants2023 <- plant_df_long23[plant_df_long23$Sample_Type == "Plant", ]
 
+
+
 # create planting window var
+pollen2023$Date_collected <- as.Date(pollen2023$Date_collected, "%m/%d/%y")
 pollen2023$plantingWindow <- ifelse(month(pollen2023$Date_collected) == 5, "Planting Window", "After Planting")
 
+
+# make numeric
+pollen2023$pest_amount <- as.numeric(pollen2023$pest_amount)
+plants2023$pest_amount <- as.numeric(plants2023$pest_amount)
 
 # show positive samples
 detections2023pollen <- pollen2023[!is.na(pollen2023$pest_amount), ]
@@ -236,6 +245,19 @@ neo_sumPlants <- neonicPlants2023NoCrops %>% # operate on the dataframe (ds_2021
     n = sum(pest_amount, na.rm = T),
   ) 
 
+posNic <- neonic[neonic$pest_amount > 0,]
+
+# find samples with neonics
+neo_yrd <- posNic %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Yard_name) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+  ) 
+
+# neonic stats
+sum(neo_yrd$n) # positive for neonics
+min(posNic$pest_amount)
+max(posNic$pest_amount)
 
 
 # calculate neonic presence absence for pollen samples
@@ -264,11 +286,17 @@ pollen23 %>% # operate on the dataframe (ds_2021) and assign to new object (pltN
     n = length(unique(Yard_name)),
   ) 
 
+
+length(table(pollen23$Beekeeper)) # beekeepers
+length(table(pollen23$Yard_name)) # Apiaries
+
+
 ##############################################################################
 # Pollen Figures
 ##############################################################################
 
 neonic$cornPres <- ifelse(neonic$row_crop_cont > 0.05, "High Crop", "Low Crop")
+pollen23$cornPres <- ifelse(pollen23$row_crop_cont > 0.05, "High Crop", "Low Crop")
 CloThi <- filter(neonic, pesticide == "Clothianidin"| pesticide == "Thiamethoxam")
 
 
@@ -353,8 +381,8 @@ x <- lm(data = neonic_tc, log10(pest_amount+1) ~ row_crop_cont)
 Anova(x)
 
 
-
-
+# were sites high or low crop
+colSums(table(pollen23$Yard_name,pollen23$cornPres)==0)
 
 
 #####################################################################################################
@@ -512,6 +540,7 @@ ggplot(plant_richness) +
 # mark neonics
 detections2023plants$type <- ifelse(detections2023plants$pesticide == "Clothianidin"| detections2023plants$pesticide == 'Imidacloprid' | detections2023plants$pesticide == "Acetamiprid" | detections2023plants$pesticide == "Thiamethoxam", "Neonic.", "Other")
 
+detections2023plants[detections2023plants$pest_amount > 0 & detections2023plants$type == "Neonic.",]
 
 # number of detections in plants by chemical
 detections2023plants %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
@@ -562,7 +591,29 @@ count$sample <- c(rep("Plant", length(plant_count$n)), rep("Pollen", length(poll
 
 countMerge <- merge(x = count, y = class, all.x = T, by = "pesticide")
 
+# detections of chemcials for plants and pollen
+paste("For Plants:", sum(plant_count$n), "detections of", length(plant_count$n), "chemicals")
+paste("For Pollen:", sum(pollen_count$n), "detections of", length(pollen_count$n), "chemicals")
+
+pollen_count
+
 #write.csv(pest_summary23, "pest_summary23.csv")
 #write.csv(countMerge, "pest_summary23.csv")
 
 
+
+#########################
+# Soil
+
+
+soil <- plant23[plant23$Sample.ID.2 =="Soil ",]
+
+soilDet <- soil[!is.na(soil$pest_amount),]
+soilDet$type <- ifelse(soilDet$pesticide == "Clothianidin"| soilDet$pesticide == 'Imidacloprid' | soilDet$pesticide == "Acetamiprid" | soilDet$pesticide == "Thiamethoxam", "Neonic.", "Other")
+
+
+soilNic <- soilDet[soilDet$type=="Neonic.",]
+
+table(soilNic$Sample.ID.1)
+
+min(soilNic$pest_amount)
