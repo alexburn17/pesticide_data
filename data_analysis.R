@@ -258,13 +258,17 @@ neo_sum_Yplants <- neo_sumPlants[neo_sumPlants$Row_crop_site == "Y",]
 percentInRowCropNeoPlants <- sum(neo_sum_Yplants$neoPres)/length(neo_sum_Yplants$neoPres) * 100
 percentInRowCropNeoPlants
 
-
+pollen23 %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Beekeeper) %>% # pick variables to group by
+  summarise(
+    n = length(unique(Yard_name)),
+  ) 
 
 ##############################################################################
 # Pollen Figures
 ##############################################################################
 
-neonic$cornPres <- ifelse(neonic$row_crop_cont > 0.05, "High Corn", "Low Corn")
+neonic$cornPres <- ifelse(neonic$row_crop_cont > 0.05, "High Crop", "Low Crop")
 CloThi <- filter(neonic, pesticide == "Clothianidin"| pesticide == "Thiamethoxam")
 
 
@@ -373,7 +377,7 @@ ggplot(cloThi_sum, aes(x=plantingWindow, y=ppb, fill=cornPres)) +
   xlab("Sampling Period") + # x axis label
   labs(fill = " ")+
   theme_minimal(base_size = 17) + # size of the text and label ticks
-  theme(legend.position = c(.85,.9), legend.key.size = unit(1.3, 'cm'),
+  theme(legend.position = c(.83,.9), legend.key.size = unit(1.3, 'cm'),
         legend.text = element_text(size=17)) + # place the legend at the top
   scale_fill_manual(values = c("#9E519F","#519E9A"))
 
@@ -434,7 +438,7 @@ summary(m)
 ggplot(pollen_richness, aes(x=row_crop, y=n, color=plantingWindow)) +
   geom_point(size=4) +
   ylab("# Pesticide Detections") + # y axis label
-  xlab("% Corn Cover") + # x axis label
+  xlab("% Row Crop Cover") + # x axis label
   labs(color = NULL) +
   theme_minimal(base_size = 17) +
   theme(legend.position = "top",
