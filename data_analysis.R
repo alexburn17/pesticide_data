@@ -617,3 +617,15 @@ soilNic <- soilDet[soilDet$type=="Neonic.",]
 table(soilNic$Sample.ID.1)
 
 min(soilNic$pest_amount)
+
+
+setwd("/Users/pburnham/Documents/GitHub")
+# Read in Cornell Results 2021-2023
+social <- read.csv("NAPPC datasheet - Social Immunity Mark-recapture data.csv", header = TRUE, 
+                     stringsAsFactors = FALSE)
+library(dplyr)
+social <- select(social, UBO_status, bee_survival_ratio_b.g)[complete.cases(select(social, UBO_status, bee_survival_ratio_b.g)),]
+
+kruskal.test(social$bee_survival_ratio_b.g~social$UBO_status)
+
+
