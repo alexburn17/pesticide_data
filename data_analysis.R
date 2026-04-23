@@ -37,6 +37,10 @@ crops <- dplyr::select(crops, -result_id, -original_id, -sample_id_2, -sample_id
        -other_mass_g, -sample_type, -date_collected, -year_collected, 
        -result_date, -hive_count, -yard_name, -vt_township)
 
+# create crop dataframe
+totalCrops <- crops
+totalCrops <- totalCrops[, colSums(totalCrops != 0, na.rm = TRUE) > 0]
+
 crops$row_crop_cont <- crops$Corn + crops$Soybeans
 
 crops <- dplyr::select(crops, Batch.ID, row_crop_cont, Corn)
@@ -145,6 +149,8 @@ pollen2023$Date_collected <- as.Date(pollen2023$Date_collected, "%m/%d/%y")
 pollen2023$plantingWindow <- ifelse(month(pollen2023$Date_collected) == 5, "Planting Window", "After Planting")
 
 
+pollen23_numeric
+
 # make numeric
 pollen2023$pest_amount <- as.numeric(pollen2023$pest_amount)
 plants2023$pest_amount <- as.numeric(plants2023$pest_amount)
@@ -154,9 +160,13 @@ detections2023pollen <- pollen2023[!is.na(pollen2023$pest_amount), ]
 detections2023plants <- plants2023[!is.na(plants2023$pest_amount), ]
 
 
+
+
+
+
 # number of detections in pollen by chemical
 pollen_count <- detections2023pollen %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(pesticide) %>% # pick variables to group by
+  group_by(pesticide, type) %>% # pick variables to group by
   summarise(
     n = length(pest_amount),
     mean = mean(pest_amount, na.rm = T),
@@ -169,6 +179,194 @@ length(pollen_count$n) #number of pesticides
 
 
 length(unique(detections2023pollen$Sample.ID.1)) # number of samples
+
+
+
+# make wide form for nmds:
+
+
+
+
+library(dplyr)
+library(tidyr)
+
+
+# make dataset wide form for multivar
+pest_wide_pollen <- detections2023pollen %>%
+  pivot_wider(
+    names_from = pesticide,
+    values_from = pest_amount,
+    values_fill = list(pest_amount = 0)
+  )
+pest_wide_pollen
+
+
+# names of pesticides
+pest_cols <- unique(detections2023pollen$pesticide)
+
+# create new vars
+pest_wide <- pest_wide_pollen %>%
+  mutate(
+    pesticide_richness = rowSums(select(., all_of(pest_cols)) > 0, na.rm = TRUE),
+    pesticide_load = rowSums(select(., all_of(pest_cols)), na.rm = TRUE)
+  )
+
+
+
+# NMDS
+library(dplyr)
+library(vegan)
+library(ggplot2)
+library(grid)
+
+pest_mat <- pest_wide %>%
+  select(all_of(pest_cols)) %>%
+  mutate(across(everything(), as.numeric)) %>%
+  mutate(across(everything(), log1p))
+
+set.seed(123)
+nmds <- metaMDS(
+  pest_mat,
+  distance = "bray",
+  k = 2,
+  trymax = 100,
+  autotransform = FALSE
+)
+
+site_scores <- as.data.frame(scores(nmds, display = "sites"))
+
+plot_dat <- bind_cols(
+  pest_wide %>% select(Sample.ID.1, Row_crop_site),
+  site_scores
+)
+
+vec_fit <- envfit(nmds, pest_mat, permutations = 999)
+
+vec_scores <- as.data.frame(scores(vec_fit, display = "vectors"))
+vec_scores$variable <- rownames(vec_scores)
+vec_scores$pval <- vec_fit$vectors$pvals
+vec_scores_sig <- vec_scores %>%
+  filter(pval <= 0.05)
+
+
+arrow_mult <- 1.5
+
+ggplot(plot_dat, aes(x = NMDS1, y = NMDS2, color = Row_crop_site)) +
+  geom_point(size = 3) +
+  stat_ellipse(linewidth = 1) +
+  geom_segment(
+    data = vec_scores_sig,
+    aes(
+      x = 0, y = 0,
+      xend = NMDS1 * arrow_mult,
+      yend = NMDS2 * arrow_mult
+    ),
+    arrow = arrow(length = unit(0.2, "cm")),
+    inherit.aes = FALSE
+  ) +
+  geom_text(
+    data = vec_scores_sig,
+    aes(
+      x = NMDS1 * arrow_mult,
+      y = NMDS2 * arrow_mult,
+      label = variable
+    ),
+    inherit.aes = FALSE,
+    size = 4
+  ) +
+  theme_bw()
+
+adonis2(pest_mat ~ Row_crop_site, data = pest_wide, method = "bray")
+
+
+tosi <- read.csv("data/TosiLethal.csv", header = TRUE, 
+                  stringsAsFactors = FALSE, skip = 1)
+class <- dplyr::select(tosi, Pesticide.name, Pesticide.type)
+names(class)[1] <- "pesticide"
+
+
+# merge land use data in
+pest_wide$Corn <- NULL
+pestCrop <- merge(x = pest_wide, y = totalCrops, all.x = T, by = "Batch.ID")
+
+
+
+mod <- glm(data = pestCrop, pesticide_richness ~ Open.Water + Developed.High.Intensity + Grassland.Pasture + Developed.High.Intensity + Corn + Deciduous.Forest + Herbaceous.Wetlands, family = "poisson")
+Anova(mod)
+
+
+mod2 <- lm(data = pestCrop, log10(pesticide_load+1) ~ Open.Water + Developed.High.Intensity + Grassland.Pasture + Developed.High.Intensity + Corn + Deciduous.Forest + Herbaceous.Wetlands)
+Anova(mod2)
+summary(mod2)
+
+colSums(totalCrops[-1])
+
+
+#PCA
+cropNames <- names(totalCrops[-1])
+
+land_mat <- pestCrop %>%
+  select(all_of(cropNames)) %>%
+  na.omit()
+
+land_pca <- prcomp(land_mat, center = TRUE, scale. = F)
+summary(land_pca)
+
+
+sort(land_pca$rotation[,2])
+
+pc_scores <- as.data.frame(land_pca$x)
+
+dat_pca <- pestCrop %>%
+  filter(complete.cases(select(., all_of(cropNames)))) %>%
+  bind_cols(pc_scores)
+
+
+mod <- glm(data = dat_pca, pesticide_richness ~ PC1 + PC2 + PC3, family = "poisson")
+Anova(mod)
+summary(mod)
+
+
+mod2 <- lm(data = dat_pca, log10(pesticide_load+1) ~ PC1 + PC2 + PC3)
+Anova(mod2)
+summary(mod2)
+
+
+# remove value as NAs
+#pollen2023_Pos <- pollen2023[!is.na(pollen2023$pest_amount),]
+
+
+
+
+# add sample to count
+pest_summary23 <- merge(x = pollen_count, y = class, all.x = T, by = "pesticide")
+pest_summary23
+
+
+
+
+
+# detection and load of pesticides on flowers
+ggplot(pest_summary23) +
+  geom_bar(aes(x=pesticide, y=n, fill = Pesticide.type),  stat="identity") +
+  theme_classic(base_size = 18) +
+  ylab("# Pesticide Detections/Sample") + # y axis label
+  xlab(NULL) + # x axis label
+  scale_x_discrete(guide = guide_axis(angle = 45)) +  
+  theme(legend.position = "top",
+        legend.text = element_text(size=18)) +
+  scale_y_continuous(
+    sec.axis = sec_axis(~.*17, name = "Average Detected (ppb)")) +  expand_limits(y = c(0, 50))
+
+
+
+  annotate(geom = "point", x=c(1:7), y=(nums$max/17), color="#9E519F", shape = 18, size = 9) +
+  theme( axis.line.y.right = element_line(color = "#9E519F"), 
+         axis.ticks.y.right = element_line(color = "#9E519F"),
+         axis.text.y.right = element_text(color = "#9E519F"),
+         axis.title.y.right = element_text(color = "#9E519F"))
+
+
 
 # create date structure
 detections2023pollen$date <- as.Date(x = detections2023pollen$Date_collected, format = c("%Y-%m-%d"))
@@ -576,7 +774,7 @@ pollen2023_Pos <- pollen2023[!is.na(pollen2023$pest_amount),]
 
 
 pest_summary23 <- pollen2023_Pos %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(pesticide) %>% # pick variables to group by
+  group_by(pesticide, ) %>% # pick variables to group by
   summarise(
     
     detections = length(pest_amount),
@@ -585,7 +783,13 @@ pest_summary23 <- pollen2023_Pos %>% # operate on the dataframe (ds_2021) and as
 
 # add sample to count
 pest_summary23 <- merge(x = pest_summary23, y = class, all.x = T, by = "pesticide")
+
+pest_summary23
+
 count <- rbind(plant_count, pollen_count)
+
+
+
 count$rounded <- round(count$mean, 3)
 count$sample <- c(rep("Plant", length(plant_count$n)), rep("Pollen", length(pollen_count$n)))
 
@@ -617,3 +821,15 @@ soilNic <- soilDet[soilDet$type=="Neonic.",]
 table(soilNic$Sample.ID.1)
 
 min(soilNic$pest_amount)
+
+
+setwd("/Users/pburnham/Documents/GitHub")
+# Read in Cornell Results 2021-2023
+social <- read.csv("NAPPC datasheet - Social Immunity Mark-recapture data.csv", header = TRUE, 
+                     stringsAsFactors = FALSE)
+library(dplyr)
+social <- select(social, UBO_status, bee_survival_ratio_b.g)[complete.cases(select(social, UBO_status, bee_survival_ratio_b.g)),]
+
+kruskal.test(social$bee_survival_ratio_b.g~social$UBO_status)
+
+
