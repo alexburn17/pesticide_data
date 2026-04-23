@@ -166,7 +166,7 @@ detections2023plants <- plants2023[!is.na(plants2023$pest_amount), ]
 
 # number of detections in pollen by chemical
 pollen_count <- detections2023pollen %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(pesticide, type) %>% # pick variables to group by
+  group_by(pesticide) %>% # pick variables to group by
   summarise(
     n = length(pest_amount),
     mean = mean(pest_amount, na.rm = T),
@@ -330,6 +330,15 @@ summary(mod)
 mod2 <- lm(data = dat_pca, log10(pesticide_load+1) ~ PC1 + PC2 + PC3)
 Anova(mod2)
 summary(mod2)
+
+
+
+#
+
+pestCrop$
+
+lat_var <- "Latitude"
+lon_var <- "Longitude"
 
 
 # remove value as NAs
