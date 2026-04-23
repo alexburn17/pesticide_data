@@ -27,6 +27,14 @@ pest22 <- read.csv("data/clean_data/vbl_pesticide_results_2022.csv", header = TR
 crops <- read.csv("data/vbl_crop_properties_2021_2023.csv", header = TRUE, 
                    stringsAsFactors = FALSE)
 
+codes <- read.csv("data/CDL_codes_names_colors.csv", header = TRUE, 
+                   stringsAsFactors = FALSE)
+
+# complete cases for codes
+codes <- codes[!codes$Class_Names== " ",]
+
+codes$Class_Names
+
 # remove Dunn (not in VT)
 pollen23 <- pollen23[!pollen23$Beekeeper == "Frederick Dunn", ]
 plant23 <- plant23[!plant23$Sample_Type == "Frederick Dunn", ]
@@ -335,10 +343,49 @@ summary(mod2)
 
 #
 
-pestCrop$
+library(terra)
 
-lat_var <- "Latitude"
-lon_var <- "Longitude"
+cdl <- rast("data/2023_30m_cdls/2023_30m_cdls.tif")
+vt  <- vect("data/2023_30m_cdls/FS_VCGI_OPENDATA_Boundary_BNDHASH_poly_vtbnd_SP_v1.shp")
+
+# project boundary to match raster
+vt_5070 <- project(vt, crs(cdl))
+
+# 2 miles in meters
+radius_m <- 3218.69
+
+# buffer Vermont so border windows are computed correctly
+vt_buf <- buffer(vt_5070, width = radius_m)
+
+# crop first for speed
+cdl_crop <- crop(cdl, vt_buf)
+
+# make naming codes
+lut2 <- codes %>%
+  mutate(model_name = make.names(Class_Names, unique = TRUE))
+
+# naming descrpencies fixed
+lut2[lut2$model_name == "Barren.1",]$model_name <- "Barren_1"
+lut2[lut2$model_name == "Shrubland.1",]$model_name <- "Shrubland_1"
+lut2[lut2$model_name == "Grass.Pasture",]$model_name <- "Grassland.Pasture"
+
+# filter only used var names
+lut_use <- lut2 %>%
+  filter(model_name %in% cropNames)
+
+# clean it up
+crop_codes <- lut_use
+crop_codes$Class_Names <- NULL
+names(crop_codes)[2] <- "Use"
+
+
+
+w <- focalMat(cdl_crop, d = radius_m, type = "circle")
+
+
+
+
+
 
 
 # remove value as NAs
