@@ -55,6 +55,20 @@ crops <- dplyr::select(crops, Batch.ID, row_crop_cont, Corn)
 
 pollen23 <- merge(x = pollen23, y = crops, all.x = T, by = "Batch.ID")
 
+# colony loss:
+loss <- read.csv("data/2018_col_Loss.csv", header = TRUE, 
+                  stringsAsFactors = FALSE)
+
+# only active apiaries 
+loss <- loss[loss$ColonyCount>0,]
+loss <- loss[!is.na(loss$ColonyCount),]
+
+# make numeric
+loss$PerTotLoss <- as.numeric(loss$PerTotLoss)
+loss$PerWintLoss <- as.numeric(loss$PerWintLoss)
+
+# remove loss na:
+loss <- loss[!is.na(loss$PerTotLoss),]
 
 
 #################################################################
@@ -321,6 +335,7 @@ land_pca <- prcomp(land_mat, center = TRUE, scale. = F)
 summary(land_pca)
 
 
+
 sort(land_pca$rotation[,2])
 
 pc_scores <- as.data.frame(land_pca$x)
@@ -339,65 +354,425 @@ mod2 <- lm(data = dat_pca, log10(pesticide_load+1) ~ PC1 + PC2 + PC3)
 Anova(mod2)
 summary(mod2)
 
-
-
-#
+#######################################################################
 
 library(terra)
+library(dplyr)
+library(tidyr)
+library(randomForest)
 
-cdl <- rast("data/2023_30m_cdls/2023_30m_cdls.tif")
-vt  <- vect("data/2023_30m_cdls/FS_VCGI_OPENDATA_Boundary_BNDHASH_poly_vtbnd_SP_v1.shp")
+# ============================================================
+# 0. INPUTS
+# ============================================================
+# Assumes the following objects already exist in the session:
+#   loss      : colony loss data.frame
+#   pestCrop  : pesticide + land-use data.frame
+#   codes     : CDL lookup table with columns including Codes and Class_Names
+#   cropNames : character vector of selected land-use predictor names
 
-# project boundary to match raster
-vt_5070 <- project(vt, crs(cdl))
+# CDL raster and Vermont boundary paths
+cdl <- terra::rast("data/2023_30m_cdls/2023_30m_cdls.tif")
+vt  <- terra::vect("data/2023_30m_cdls/FS_VCGI_OPENDATA_Boundary_BNDHASH_poly_vtbnd_SP_v1.shp")
 
-# 2 miles in meters
-radius_m <- 3218.69
+# ============================================================
+# 1. BASIC CHECKS AND CLEANUP
+# ============================================================
+stopifnot(all(c("Latitude", "Longitude", "PerWintLoss") %in% names(loss)))
+stopifnot(all(c("Latitude", "Longitude", "pesticide_richness", "pesticide_load") %in% names(pestCrop)))
 
-# buffer Vermont so border windows are computed correctly
-vt_buf <- buffer(vt_5070, width = radius_m)
+# Predictor set in pestCrop = all columns after pesticide_load
+pred_start <- match("pesticide_load", names(pestCrop)) + 1
+landuse_vars <- names(pestCrop)[pred_start:ncol(pestCrop)]
 
-# crop first for speed
-cdl_crop <- crop(cdl, vt_buf)
+# Keep only rows with complete pesticide outcomes for RF training
+pest_model <- pestCrop %>%
+  filter(
+    !is.na(Latitude),
+    !is.na(Longitude),
+    !is.na(pesticide_richness),
+    !is.na(pesticide_load)
+  )
 
-# make naming codes
+# ============================================================
+# 2. BUILD CDL LOOKUP FOR THE SELECTED LAND-USE VARIABLES
+# ============================================================
 lut2 <- codes %>%
   mutate(model_name = make.names(Class_Names, unique = TRUE))
 
-# naming descrpencies fixed
-lut2[lut2$model_name == "Barren.1",]$model_name <- "Barren_1"
-lut2[lut2$model_name == "Shrubland.1",]$model_name <- "Shrubland_1"
-lut2[lut2$model_name == "Grass.Pasture",]$model_name <- "Grassland.Pasture"
+lut2[lut2$model_name == "Barren.1", "model_name"] <- "Barren_1"
+lut2[lut2$model_name == "Shrubland.1", "model_name"] <- "Shrubland_1"
+lut2[lut2$model_name == "Grass.Pasture", "model_name"] <- "Grassland.Pasture"
 
-# filter only used var names
-lut_use <- lut2 %>%
-  filter(model_name %in% cropNames)
+crop_codes <- lut2 %>%
+  filter(model_name %in% cropNames) %>%
+  select(Codes, model_name) %>%
+  rename(Use = model_name)
 
-# clean it up
-crop_codes <- lut_use
-crop_codes$Class_Names <- NULL
-names(crop_codes)[2] <- "Use"
+missing_predictors <- setdiff(landuse_vars, crop_codes$Use)
+if (length(missing_predictors) > 0) {
+  warning(
+    "These predictor columns from pestCrop were not found in the lookup table and will be skipped: ",
+    paste(missing_predictors, collapse = ", ")
+  )
+}
+
+landuse_vars <- intersect(landuse_vars, crop_codes$Use)
+
+# ============================================================
+# 3. CREATE 2-MILE BUFFERS AROUND UNIQUE LOSS APIARY LOCATIONS
+# ============================================================
+vt_5070 <- terra::project(vt, terra::crs(cdl))
+radius_m <- 3218.69
+vt_buf <- terra::buffer(vt_5070, width = radius_m)
+cdl_crop <- terra::crop(cdl, vt_buf)
+
+# one row ID for every original row in loss
+loss_sites <- loss %>%
+  mutate(loss_row_id = dplyr::row_number()) %>%
+  select(loss_row_id, Latitude, Longitude,PerWintLoss, ColonyCount, CountyName, City, ZipCode)
+
+# one unique coordinate ID for extraction
+loss_coords <- loss_sites %>%
+  distinct(Latitude, Longitude) %>%
+  mutate(coord_id = dplyr::row_number())
+
+# attach coord_id back to every original loss row
+loss_sites <- loss_sites %>%
+  left_join(loss_coords, by = c("Latitude", "Longitude"))
+
+# build spatial points from unique coordinates only
+loss_points <- terra::vect(loss_coords, geom = c("Longitude", "Latitude"), crs = "EPSG:4326")
+loss_points <- terra::project(loss_points, terra::crs(cdl_crop))
+loss_points$coord_id <- loss_coords$coord_id
+
+# 2 mile buffers around unique apiary coordinates
+loss_buf <- terra::buffer(loss_points, width = radius_m)
+loss_buf$coord_id <- loss_points$coord_id
+
+# ============================================================
+# 4. EXTRACT CDL VALUES IN CHUNKS AND CALCULATE LAND-USE RATIOS
+# ============================================================
+dir.create("loss_buffer_chunks", showWarnings = FALSE)
+
+n_buf <- nrow(loss_buf)
+chunk_size <- 100
+chunk_starts <- seq(1, n_buf, by = chunk_size)
+
+for (s in chunk_starts) {
+  e_idx <- min(s + chunk_size - 1, n_buf)
+  out_file <- file.path("loss_buffer_chunks", paste0("chunk_", s, "_", e_idx, ".csv"))
+  if (file.exists(out_file)) next
+
+  message("Processing apiary buffers ", s, " to ", e_idx, " of ", n_buf)
+
+  buf_chunk <- loss_buf[s:e_idx, ]
+  e <- terra::extract(cdl_crop, buf_chunk)
+
+  # first column is local row index within buf_chunk, not a global ID
+  names(e)[1:2] <- c("chunk_row", "label")
+
+  # map chunk-local row index back to true coord_id
+  e$coord_id <- buf_chunk$coord_id[e$chunk_row]
+
+  # clean extracted class labels to match predictor naming convention
+  e <- e %>%
+    mutate(Use = make.names(as.character(label), unique = FALSE))
+
+  # fix known naming discrepancies
+  e$Use[e$Use == "Barren.1"] <- "Barren_1"
+  e$Use[e$Use == "Shrubland.1"] <- "Shrubland_1"
+  e$Use[e$Use == "Grass.Pasture"] <- "Grassland.Pasture"
+  e$Use[e$Use == "Developed.Medium.Intensity"] <- "Developed.Med.Intensity"
+
+  chunk_summary <- e %>%
+    filter(!is.na(Use), !is.na(coord_id)) %>%
+    count(coord_id, Use, name = "n") %>%
+    group_by(coord_id) %>%
+    mutate(prop = n / sum(n)) %>%
+    ungroup() %>%
+    semi_join(crop_codes, by = "Use") %>%
+    mutate(varname = paste0("prop_", Use)) %>%
+    select(coord_id, varname, prop) %>%
+    tidyr::pivot_wider(
+      names_from = varname,
+      values_from = prop,
+      values_fill = 0
+    )
+
+  write.csv(chunk_summary, out_file, row.names = FALSE)
+  message("Wrote: ", out_file)
+
+  rm(buf_chunk, e, chunk_summary)
+  gc()
+}
+
+# ============================================================
+# 5. COMBINE CHUNKS
+# ============================================================
+chunk_files <- list.files("loss_buffer_chunks", pattern = "\\.csv$", full.names = TRUE)
+loss_landuse <- dplyr::bind_rows(lapply(chunk_files, read.csv))
+
+# ensure one row per coord_id
+loss_landuse <- loss_landuse %>%
+  group_by(coord_id) %>%
+  summarise(across(everything(), ~ dplyr::first(.x)), .groups = "drop")
+
+# ensure all expected predictor columns exist
+missing_cols <- setdiff(paste0("prop_", landuse_vars), names(loss_landuse))
+for (nm in missing_cols) {
+  loss_landuse[[nm]] <- 0
+}
+
+loss_landuse <- loss_landuse %>%
+  select(coord_id, all_of(paste0("prop_", landuse_vars)))
+
+# ============================================================
+# 6. BUILD FINAL MODELING TABLE
+# ============================================================
+# attach land use to unique coordinate table
+loss_coords_landuse <- loss_coords %>%
+  left_join(loss_landuse, by = "coord_id")
+
+# attach coordinate-level land use back to every original loss row
+loss_model <- loss_sites %>%
+  left_join(loss_coords_landuse, by = c("coord_id", "Latitude", "Longitude"))
+
+expected_landuse_cols <- paste0("prop_", landuse_vars)
+
+# add any missing predictor columns as zeros
+missing_loss_cols <- setdiff(expected_landuse_cols, names(loss_model))
+for (nm in missing_loss_cols) {
+  loss_model[[nm]] <- 0
+}
+
+loss_model <- loss_model %>%
+  select(
+    loss_row_id, coord_id, Latitude, Longitude, PerWintLoss,
+    ColonyCount, CountyName, City, ZipCode,
+    all_of(expected_landuse_cols)
+  )
+
+# replace NA predictor values with 0
+for (nm in expected_landuse_cols) {
+  loss_model[[nm]][is.na(loss_model[[nm]])] <- 0
+}
+
+# ============================================================
+# 7. FIT RANDOM FOREST MODELS FOR PESTICIDE RICHNESS AND LOAD
+# ============================================================
+# In pest_model, the real predictor columns are the original landuse_vars
+# In loss_model, the extracted predictors are named prop_<landuse_var>
+
+pest_rf_vars <- intersect(landuse_vars, names(pest_model))
+loss_rf_vars <- paste0("prop_", pest_rf_vars)
+
+# make sure corresponding extracted columns exist in loss_model
+missing_loss_cols <- setdiff(loss_rf_vars, names(loss_model))
+for (nm in missing_loss_cols) {
+  loss_model[[nm]] <- 0
+}
+
+# coerce pesticide training predictors to numeric
+pest_model[pest_rf_vars] <- lapply(
+  pest_model[pest_rf_vars],
+  function(x) as.numeric(as.character(x))
+)
+
+# coerce extracted loss predictors to numeric
+loss_model[loss_rf_vars] <- lapply(
+  loss_model[loss_rf_vars],
+  function(x) {
+    x <- as.numeric(as.character(x))
+    x[is.na(x)] <- 0
+    x
+  }
+)
+
+# coerce responses to numeric
+pest_model$pesticide_richness <- as.numeric(as.character(pest_model$pesticide_richness))
+pest_model$pesticide_load <- as.numeric(as.character(pest_model$pesticide_load))
+loss_model$PerWintLoss <- as.numeric(as.character(loss_model$PerWintLoss))
+
+# keep only pesticide-model predictors with non-zero variance
+var_vals <- sapply(
+  pest_model[pest_rf_vars],
+  function(x) var(x, na.rm = TRUE)
+)
+
+pest_rf_vars <- names(var_vals)[!is.na(var_vals) & var_vals > 0]
+
+if (length(pest_rf_vars) == 0) {
+  stop("No non-zero-variance land-use predictors found in pest_model after numeric conversion.")
+}
+
+
+# matching predictor names in loss_model
+loss_rf_vars <- paste0("prop_", pest_rf_vars)
+
+rf_formula_rich <- as.formula(
+  paste("pesticide_richness ~", paste(pest_rf_vars, collapse = " + "))
+)
+
+rf_formula_load <- as.formula(
+  paste("pesticide_load ~", paste(pest_rf_vars, collapse = " + "))
+)
+
+set.seed(123)
+
+rich_rf <- randomForest(
+  formula = rf_formula_rich,
+  data = pest_model,
+  importance = TRUE,
+  na.action = na.omit
+)
 
 
 
-w <- focalMat(cdl_crop, d = radius_m, type = "circle")
+load_rf <- randomForest(
+  formula = rf_formula_load,
+  data = pest_model,
+  importance = TRUE,
+  na.action = na.omit
+)
+
+# ============================================================
+# 8. PREDICT PESTICIDE METRICS FOR ALL LOSS SITES
+# ============================================================
+# Build newdata with predictor names matching the RF training data
+loss_pred_data <- loss_model[, loss_rf_vars, drop = FALSE]
+names(loss_pred_data) <- pest_rf_vars
+
+loss_model$pred_richness <- predict(rich_rf, newdata = loss_pred_data)
+loss_model$pred_load <- predict(load_rf, newdata = loss_pred_data)
 
 
 
+# in-sample fitted values on the pesticide data
+pest_model$pred_richness_rf <- predict(rich_rf, newdata = pest_model)
+pest_model$pred_load_rf <- predict(load_rf, newdata = pest_model)
+
+
+ggplot(pest_model, aes(x = pesticide_richness, y = pred_richness_rf)) +
+  geom_point() +
+  geom_abline(slope = 1, intercept = 0, color = "red") +
+  labs(
+    title = "Observed vs Predicted Pesticide Richness",
+    x = "Observed richness",
+    y = "RF predicted richness"
+  ) +
+  theme_minimal()
+
+ggplot(pest_model, aes(x = pesticide_load, y = pred_load_rf)) +
+  geom_point() +
+  geom_abline(slope = 1, intercept = 0, color = "red") +
+  labs(
+    title = "Observed vs Predicted Pesticide Load",
+    x = "Observed load",
+    y = "RF predicted load"
+  ) +
+  theme_minimal()
+
+# quick fit summaries
+cor(pest_model$pesticide_richness, pest_model$pred_richness_rf, use = "complete.obs")
+cor(pest_model$pesticide_load, pest_model$pred_load_rf, use = "complete.obs")
+
+summary(lm(pred_richness_rf ~ pesticide_richness, data = pest_model))
+summary(lm(pred_load_rf ~ pesticide_load, data = pest_model))
 
 
 
+min_colonies <- 5
 
-# remove value as NAs
-#pollen2023_Pos <- pollen2023[!is.na(pollen2023$pest_amount),]
+loss_model_filt <- loss_model %>%
+  filter(!is.na(ColonyCount), ColonyCount >= min_colonies)
+
+# ============================================================
+# 9. REGRESS COLONY LOSS ON PREDICTED PESTICIDE EXPOSURE
+# ============================================================
+loss_fit_rich <- lm(PerWintLoss ~ pred_richness, data = loss_model_filt, weights = ColonyCount)
+loss_fit_load <- lm(PerWintLoss ~ pred_load, data = loss_model_filt, weights = ColonyCount)
+loss_fit_both <- lm(PerWintLoss ~ pred_richness * pred_load, data = loss_model_filt)
+library(car)
+
+print(summary(loss_fit_rich))
+print(summary(loss_fit_load))
+print(Anova(loss_fit_both))
 
 
+loss_model_filt$loss_prop <- loss_model_filt$PerWintLoss / 100
+
+loss_fit_rich_wt <- glm(
+  loss_prop ~ pred_richness,
+  data = loss_model_filt,
+  family = quasibinomial,
+  weights = ColonyCount
+)
+
+loss_fit_load_wt <- glm(
+  loss_prop ~ pred_load,
+  data = loss_model_filt,
+  family = quasibinomial,
+  weights = ColonyCount
+)
+
+loss_fit_both_wt <- glm(
+  loss_prop ~ pred_richness + pred_load,
+  data = loss_model_filt,
+  family = quasibinomial,
+  weights = ColonyCount
+)
+
+summary(loss_fit_rich_wt)
+Anova(loss_fit_load_wt)
+Anova(loss_fit_both_wt)
 
 
-# add sample to count
-pest_summary23 <- merge(x = pollen_count, y = class, all.x = T, by = "pesticide")
-pest_summary23
+# 1. Colony loss vs predicted richness
+p_rich <- ggplot(loss_model_filt, aes(x = pred_richness, y = PerWintLoss)) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Colony Loss vs Predicted Pesticide Richness",
+    x = "Predicted pesticide richness",
+    y = "Total colony loss (%)"
+  ) +
+  theme_minimal()
 
+# 2. Colony loss vs predicted load
+p_load <- ggplot(loss_model_filt, aes(x = pred_load, y = PerWintLoss)) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Colony Loss vs Predicted Pesticide Load",
+    x = "Predicted pesticide load",
+    y = "Total colony loss (%)"
+  ) +
+  theme_minimal()
+
+# 3. Predicted richness vs predicted load
+p_rich_load <- ggplot(loss_model_filt, aes(x = pred_richness, y = pred_load)) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Predicted Richness vs Predicted Load",
+    x = "Predicted pesticide richness",
+    y = "Predicted pesticide load"
+  ) +
+  theme_minimal()
+
+p_rich
+p_load
+p_rich_load
+
+# ============================================================
+# 10. OPTIONAL SAVES
+# ============================================================
+# write.csv(loss_landuse, "loss_landuse_by_coord.csv", row.names = FALSE)
+# write.csv(loss_model, "loss_model_with_predicted_exposure.csv", row.names = FALSE)
+# saveRDS(rich_rf, "rich_rf_model.rds")
+# saveRDS(load_rf, "load_rf_model.rds")
+# saveRDS(list(rich = loss_fit_rich, load = loss_fit_load, both = loss_fit_both),
+#         "loss_regression_models.rds")
 
 
 
