@@ -764,16 +764,189 @@ p_rich
 p_load
 p_rich_load
 
-# ============================================================
-# 10. OPTIONAL SAVES
-# ============================================================
-# write.csv(loss_landuse, "loss_landuse_by_coord.csv", row.names = FALSE)
-# write.csv(loss_model, "loss_model_with_predicted_exposure.csv", row.names = FALSE)
-# saveRDS(rich_rf, "rich_rf_model.rds")
-# saveRDS(load_rf, "load_rf_model.rds")
-# saveRDS(list(rich = loss_fit_rich, load = loss_fit_load, both = loss_fit_both),
-#         "loss_regression_models.rds")
 
+
+
+library(dplyr)
+library(plotly)
+library(sf)
+library(terra)
+
+# ---------------------------------------------------
+# 1. Unique site-level table
+# ---------------------------------------------------
+map_df <- loss_model %>%
+  filter(
+    !is.na(Longitude),
+    !is.na(Latitude),
+    !is.na(pred_richness),
+    !is.na(pred_load)
+  ) %>%
+  group_by(coord_id) %>%
+  summarise(
+    Longitude = first(Longitude),
+    Latitude = first(Latitude),
+    pred_richness = first(pred_richness),
+    pred_load = first(pred_load),
+    PerWintLoss = first(PerWintLoss),
+    ColonyCount = first(ColonyCount),
+    CountyName = first(CountyName),
+    City = first(City),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    hover_text = paste0(
+      "Coord ID: ", coord_id,
+      "<br>County: ", CountyName,
+      "<br>City: ", City,
+      "<br>Colonies: ", ColonyCount,
+      "<br>Colony loss (%): ", round(PerWintLoss, 1),
+      "<br>Predicted richness: ", round(pred_richness, 2),
+      "<br>Predicted load: ", round(pred_load, 2)
+    )
+  )
+
+# ---------------------------------------------------
+# 2. Vermont boundary -> coordinates for line traces
+# ---------------------------------------------------
+vt_map <- terra::project(vt, "EPSG:4326")
+vt_sf  <- sf::st_as_sf(vt_map)
+
+vt_coords <- sf::st_coordinates(vt_sf)
+
+id_cols <- intersect(colnames(vt_coords), c("L1", "L2", "L3"))
+vt_outline <- data.frame(
+  lon = vt_coords[, "X"],
+  lat = vt_coords[, "Y"],
+  group = apply(vt_coords[, id_cols, drop = FALSE], 1, paste, collapse = "_")
+)
+
+# ---------------------------------------------------
+# 3. Helper to add Vermont outline
+# ---------------------------------------------------
+add_vt_outline <- function(p, outline_df) {
+  for (g in unique(outline_df$group)) {
+    seg <- outline_df[outline_df$group == g, ]
+    p <- p %>%
+      add_trace(
+        data = seg,
+        type = "scattermapbox",
+        mode = "lines",
+        lon = ~lon,
+        lat = ~lat,
+        line = list(color = "black", width = 1),
+        hoverinfo = "none",
+        showlegend = FALSE,
+        inherit = FALSE
+      )
+  }
+  p
+}
+
+# ---------------------------------------------------
+# 4. Common map center
+# ---------------------------------------------------
+map_center <- list(
+  lon = mean(map_df$Longitude, na.rm = TRUE),
+  lat = mean(map_df$Latitude, na.rm = TRUE)
+)
+
+# ---------------------------------------------------
+# 5. Richness map
+# ---------------------------------------------------
+p_rich <- plot_ly() %>%
+  add_trace(
+    data = map_df,
+    type = "scattermapbox",
+    mode = "markers",
+    lon = ~Longitude,
+    lat = ~Latitude,
+    text = ~hover_text,
+    hoverinfo = "text",
+    marker = list(
+      size = 9,
+      opacity = 0.85,
+      color = map_df$pred_richness,
+      colorscale = "Viridis",
+      showscale = TRUE,
+      colorbar = list(
+        title = "Predicted<br>richness",
+        x = 0.46,
+        y = 0.5,
+        len = 0.75,
+        thickness = 12
+      )
+    ),
+    showlegend = FALSE
+  )
+
+p_rich <- add_vt_outline(p_rich, vt_outline)
+
+p_rich <- p_rich %>%
+  layout(
+    title = "Predicted Pesticide Richness",
+    mapbox = list(
+      style = "carto-positron",
+      center = map_center,
+      zoom = 6.5
+    ),
+    margin = list(l = 0, r = 0, t = 40, b = 0)
+  )
+
+# ---------------------------------------------------
+# 6. Load map
+# ---------------------------------------------------
+p_load <- plot_ly() %>%
+  add_trace(
+    data = map_df,
+    type = "scattermapbox",
+    mode = "markers",
+    lon = ~Longitude,
+    lat = ~Latitude,
+    text = ~hover_text,
+    hoverinfo = "text",
+    marker = list(
+      size = 9,
+      opacity = 0.85,
+      color = map_df$pred_load,
+      colorscale = "Viridis",
+      showscale = TRUE,
+      colorbar = list(
+        title = "Predicted<br>load",
+        x = 1.02,
+        y = 0.5,
+        len = 0.75,
+        thickness = 12
+      )
+    ),
+    showlegend = FALSE
+  )
+
+p_load <- add_vt_outline(p_load, vt_outline)
+
+p_load <- p_load %>%
+  layout(
+    title = "Predicted Pesticide Load",
+    mapbox = list(
+      style = "carto-positron",
+      center = map_center,
+      zoom = 6.5
+    ),
+    margin = list(l = 0, r = 0, t = 40, b = 0)
+  )
+
+# ---------------------------------------------------
+# 7. Two-panel figure
+# ---------------------------------------------------
+subplot(
+  p_rich, p_load,
+  nrows = 1,
+  shareX = TRUE,
+  shareY = TRUE,
+  titleX = FALSE,
+  titleY = FALSE,
+  margin = 0.03
+)
 
 
 
