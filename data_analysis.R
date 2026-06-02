@@ -336,7 +336,7 @@ summary(land_pca)
 
 
 
-sort(land_pca$rotation[,2])
+sort(land_pca$rotation[,3])
 
 pc_scores <- as.data.frame(land_pca$x)
 
@@ -350,10 +350,695 @@ Anova(mod)
 summary(mod)
 
 
+
+
+
 mod2 <- lm(data = dat_pca, log10(pesticide_load+1) ~ PC1 + PC2 + PC3)
 Anova(mod2)
 summary(mod2)
 
+plot_df <- dat_pca %>%
+  select(PC1, PC3, pesticide_load, pesticide_richness) %>%
+  mutate(pesticide_load = log10(pesticide_load)) %>%
+  pivot_longer(
+    cols = c(PC1, PC3),
+    names_to = "PC",
+    values_to = "score"
+  ) %>%
+  pivot_longer(
+    cols = c(pesticide_load, pesticide_richness),
+    names_to = "response",
+    values_to = "value"
+  ) %>%
+  filter(
+    (response == "pesticide_richness" & PC == "PC1") |
+      (response == "pesticide_load" & PC %in% c("PC1", "PC3"))
+  ) %>%
+  mutate(
+    response = dplyr::recode(
+      response,
+      pesticide_load = "Log10 pesticide load",
+      pesticide_richness = "Pesticide richness"
+    )
+  )
+
+ggplot(plot_df, aes(x = score, y = value, color = PC)) +
+  geom_point(alpha = 1) +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_wrap(~response, ncol = 2, scales = "free_y") +
+  labs(
+    x = "PC score",
+    y = "Response",
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top") + 
+  scale_color_manual(values = c("#9E519F","#519E9A"))
+
+
+
+#Here
+
+library(cowplot)
+
+plot_df <- pestCrop %>%
+  filter(
+    !is.na(Row_crop_site),
+    !is.na(plantingWindow),
+    !is.na(pesticide_richness),
+    !is.na(pesticide_load)
+  ) %>%
+  mutate(
+    Row_crop_site = dplyr::recode(Row_crop_site, Y = "Yes", N = "No"),
+    Row_crop_site = factor(Row_crop_site, levels = c("No", "Yes")),
+    plantingWindow = factor(plantingWindow),
+    log_pesticide_load = log10(pesticide_load + 1)
+  ) %>%
+  select(Row_crop_site, plantingWindow, pesticide_richness, log_pesticide_load) %>%
+  pivot_longer(
+    cols = c(pesticide_richness, log_pesticide_load),
+    names_to = "metric",
+    values_to = "value"
+  ) %>%
+  group_by(Row_crop_site, plantingWindow, metric) %>%
+  summarise(
+    mean = mean(value, na.rm = TRUE),
+    se = sd(value, na.rm = TRUE) / sqrt(dplyr::n()),
+    .groups = "drop"
+  )
+
+p_load <- plot_df %>%
+  filter(metric == "log_pesticide_load") %>%
+  ggplot(aes(x = Row_crop_site, y = mean, color = plantingWindow, fill = plantingWindow)) +
+  geom_col(
+    position = position_dodge(width = 0.8),
+    width = 0.7,
+  ) +
+  geom_errorbar(
+    aes(ymin = mean - se, ymax = mean + se),
+    position = position_dodge(width = 0.8),
+    width = 0.2
+  ) +
+  labs(
+    x = "Row crop site",
+    y = "Log10 pesticide load"
+  ) +
+  theme_minimal() +
+  scale_color_manual(values = c("#9E519F", "#519E9A")) +
+  scale_fill_manual(values = c("#9E519F", "#519E9A")) +
+  theme(legend.position = "none")
+
+p_rich <- plot_df %>%
+  filter(metric == "pesticide_richness") %>%
+  ggplot(aes(x = Row_crop_site, y = mean, color = plantingWindow, fill = plantingWindow)) +
+  geom_col(
+    position = position_dodge(width = 0.8),
+    width = 0.7,
+  ) +
+  geom_errorbar(
+    aes(ymin = mean - se, ymax = mean + se),
+    position = position_dodge(width = 0.8),
+    width = 0.2
+  ) +
+  labs(
+    x = "Row crop site",
+    y = "Pesticide richness"
+  ) +
+  theme_minimal() +
+  scale_color_manual(values = c("#9E519F", "#519E9A")) +
+  scale_fill_manual(values = c("#9E519F", "#519E9A")) +
+  theme(legend.position = "none")
+
+legend_plot <- plot_df %>%
+  filter(metric == "pesticide_richness") %>%
+  ggplot(aes(x = Row_crop_site, y = mean, color = plantingWindow, fill = plantingWindow)) +
+  geom_col() +
+  theme_minimal() +
+  scale_color_manual(values = c("#9E519F", "#519E9A")) +
+  scale_fill_manual(values = c("#9E519F", "#519E9A")) +
+  labs(fill = "Planting window", color = "Planting window")
+
+legend <- cowplot::get_legend(
+  legend_plot +
+    theme(
+      legend.position = "top",
+      legend.box = "horizontal"
+    )
+)
+
+cowplot::plot_grid(
+  legend,
+  cowplot::plot_grid(p_load, p_rich, ncol = 2, align = "h"),
+  ncol = 1,
+  rel_heights = c(0.12, 1)
+)
+
+
+
+
+
+library(emmeans)
+
+dat_glm <- pestCrop %>%
+  filter(
+    !is.na(Row_crop_site),
+    !is.na(plantingWindow),
+    !is.na(pesticide_richness),
+    !is.na(pesticide_load)
+  ) %>%
+  mutate(
+    Row_crop_site = dplyr::recode(Row_crop_site, Y = "Yes", N = "No"),
+    Row_crop_site = factor(Row_crop_site, levels = c("No", "Yes")),
+    plantingWindow = factor(plantingWindow),
+    log_pesticide_load = log10(pesticide_load + 1)
+  )
+
+# -----------------------------------
+# 1. Pesticide richness
+# -----------------------------------
+mod_rich <- glm(
+  pesticide_richness ~ Row_crop_site * plantingWindow,
+  data = dat_glm,
+  family = poisson
+)
+
+
+car::Anova(mod_rich)
+summary(mod_rich)
+
+
+
+# -----------------------------------
+# 2. Log10 pesticide load
+# -----------------------------------
+mod_load <- lm(
+  log_pesticide_load ~ Row_crop_site * plantingWindow,
+  data = dat_glm
+)
+
+car::Anova(mod_load, type = 3)
+summary(mod_load)
+
+
+
+
+
+# detection and load of pesticides on flowers
+ggplot(pest_summary23) +
+  geom_bar(aes(x=pesticide, y=n, fill = Pesticide.type),  stat="identity") +
+  theme_classic(base_size = 18) +
+  ylab("# Pesticide Detections/Sample") + # y axis label
+  xlab(NULL) + # x axis label
+  scale_x_discrete(guide = guide_axis(angle = 45)) +  
+  theme(legend.position = "top",
+        legend.text = element_text(size=18)) +
+  scale_y_continuous(
+    sec.axis = sec_axis(~.*17, name = "Average Detected (ppb)")) +  expand_limits(y = c(0, 50))
+
+
+
+  annotate(geom = "point", x=c(1:7), y=(nums$max/17), color="#9E519F", shape = 18, size = 9) +
+  theme( axis.line.y.right = element_line(color = "#9E519F"), 
+         axis.ticks.y.right = element_line(color = "#9E519F"),
+         axis.text.y.right = element_text(color = "#9E519F"),
+         axis.title.y.right = element_text(color = "#9E519F"))
+
+
+
+# create date structure
+detections2023pollen$date <- as.Date(x = detections2023pollen$Date_collected, format = c("%Y-%m-%d"))
+
+# marke neonics
+detections2023pollen$type <- ifelse(detections2023pollen$pesticide == "Clothianidin"| detections2023pollen$pesticide == 'Imidacloprid' | detections2023pollen$pesticide == "Acetamiprid" | detections2023pollen$pesticide == "Thiamethoxam", "Neonic.", "Other")
+
+
+ggplot(detections2023pollen, aes(x=date, y=pest_amount, color=type)) +
+  geom_point(size=3.5) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("Date") + # x axis label
+  labs(color = "Pesticide Type:") +
+  theme_minimal(base_size = 17) +
+  theme(legend.position = "top",
+        legend.text = element_text(size=17)) +
+  geom_smooth(method='lm') +
+  scale_color_manual(values = c("#5071A0", "#E77624"))+
+  scale_y_log10()
+
+
+
+
+
+
+#remove 'Soy bloom' and 'Corn tassel' from plant data
+plants2023NoCrops <- detections2023plants[!detections2023plants$Plant.Species == "corn tassel", ]
+plants2023NoCrops <- plants2023NoCrops[!plants2023NoCrops$Plant.Species == "soy bloom", ]
+
+# number of detections in plants by chemical (soy and corn excluded)
+plant_count <- plants2023NoCrops %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(pesticide) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+    mean = mean(pest_amount, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T)
+  ) 
+
+plant_count # add table here
+
+length(unique(plants2023NoCrops$Sample.ID.1))
+
+# percentage of plants with neonics, excluding soy and corn (I think only CLOTH was found on plants)
+
+# only neonics
+neonic <- filter(pollen2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
+
+#only neonics for plants
+neonicplants <- filter(plants2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
+
+#remove 'Soy bloom' and 'Corn tassel' from plant data
+neonicPlants2023NoCrops <- neonicplants[!neonicplants$Plant.Species == "corn tassel", ]
+neonicPlants2023NoCrops <- neonicPlants2023NoCrops[!neonicPlants2023NoCrops$Plant.Species == "soy bloom", ]
+
+# factor and change factor level order
+neonic$plantingWindow <- factor(neonic$plantingWindow, levels = c("Planting Window", "After Planting"))
+neonic$Row_crop_site <- factor(neonic$Row_crop_site, levels = c("Y", "N"))
+
+# replace NA with 0
+neonic$pest_amount[is.na(neonic$pest_amount)] <- 0
+
+
+# find samples with neonics
+neo_sum <- neonic %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Batch.ID, Row_crop_site) %>% # pick variables to group by
+  summarise(
+    n = sum(pest_amount, na.rm = T),
+  ) 
+
+neo_sumPlants <- neonicPlants2023NoCrops %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Batch.ID, Row_crop_site) %>% # pick variables to group by
+  summarise(
+    n = sum(pest_amount, na.rm = T),
+  ) 
+
+posNic <- neonic[neonic$pest_amount > 0,]
+
+# find samples with neonics
+neo_yrd <- posNic %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Yard_name) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+  ) 
+
+# neonic stats
+sum(neo_yrd$n) # positive for neonics
+min(posNic$pest_amount)
+max(posNic$pest_amount)
+
+
+# calculate neonic presence absence for pollen samples
+neo_sum$neoPres <- ifelse(neo_sum$n > 0, 1, 0)
+percentSamplesNeo <- sum(neo_sum$neoPres)/length(neo_sum$neoPres) * 100
+percentSamplesNeo
+neo_sum_Y <- neo_sum[neo_sum$Row_crop_site == "Y",]
+percentInRowCropNeo <- sum(neo_sum_Y$neoPres)/length(neo_sum_Y$neoPres) * 100
+sum(neo_sum_Y$neoPres)
+length(neo_sum_Y$neoPres)
+percentInRowCropNeo
+
+# calculate neonic presence absence for plant samples
+neo_sumPlants$neoPres <- ifelse(neo_sumPlants$n > 0, 1, 0)
+percentSamplesNeoPlants <- sum(neo_sumPlants$neoPres)/length(neo_sumPlants$neoPres) * 100
+percentSamplesNeoPlants
+sum(neo_sumPlants$neoPres)
+length(neo_sumPlants$neoPres)
+neo_sum_Yplants <- neo_sumPlants[neo_sumPlants$Row_crop_site == "Y",]
+percentInRowCropNeoPlants <- sum(neo_sum_Yplants$neoPres)/length(neo_sum_Yplants$neoPres) * 100
+percentInRowCropNeoPlants
+
+pollen23 %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Beekeeper) %>% # pick variables to group by
+  summarise(
+    n = length(unique(Yard_name)),
+  ) 
+
+
+length(table(pollen23$Beekeeper)) # beekeepers
+length(table(pollen23$Yard_name)) # Apiaries
+
+
+##############################################################################
+# Pollen Figures
+##############################################################################
+
+neonic$cornPres <- ifelse(neonic$row_crop_cont > 0.05, "High Crop", "Low Crop")
+pollen23$cornPres <- ifelse(pollen23$row_crop_cont > 0.05, "High Crop", "Low Crop")
+CloThi <- filter(neonic, pesticide == "Clothianidin"| pesticide == "Thiamethoxam")
+
+
+# find samples with neonics
+cloThi_sum <- CloThi %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Batch.ID, Row_crop_site, plantingWindow) %>% # pick variables to group by
+  summarise(
+    ppb = sum(pest_amount, na.rm = T),
+  ) 
+
+
+# grouped boxplot
+ggplot(cloThi_sum, aes(x=plantingWindow, y=ppb, fill=Row_crop_site)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
+  ylab("THIX + CLO (ppb)") + # y axis label
+  xlab("Sampling Period") + # x axis label
+  labs(fill = "Row Crop Present:")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A"))
+
+
+# grouped boxplot
+ggplot(neonic, aes(x=plantingWindow, y=pest_amount, fill=Row_crop_site)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("Sampling Period") + # x axis label
+  labs(fill = "Row Crop Present:")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A")) 
+
+
+
+# grouped boxplot
+ggplot(neonic, aes(x=Row_crop_site, y=pest_amount, fill=pesticide)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = pesticide), size = 5, shape = 21, position = position_jitterdodge(jitter.width = 4, jitter.height = .1)) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("Row Crop Present") + # x axis label
+  labs(fill = "Neonicotinoids:")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
+
+
+clrs <- c("#5071A0", "#E77624", "#EE2E27", "#9E519F","#519E9A")
+
+
+
+neonic_tc <- neonic[neonic$pesticide == "Thiamethoxam" | neonic$pesticide == "Clothianidin",]
+
+ggplot(neonic_tc, aes(x=row_crop_cont, y=pest_amount, color=pesticide)) +
+  geom_point(size=4) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("% Corn Cover") + # x axis label
+  labs(color = "Neonicotinoids:") +
+  theme_minimal(base_size = 17) +
+  theme(legend.position = c(.85,.8),
+      legend.text = element_text(size=17)) +
+  geom_smooth(method='lm') +
+  scale_color_manual(values = c("#5071A0", "#E77624")) +
+  scale_x_continuous(labels = scales::percent)
+
+
+
+# Clothianidin by corn
+x <- lm(data = neonic[neonic$pesticide == "Clothianidin",], log10(pest_amount+1) ~ row_crop_cont)
+Anova(x)
+
+# Thiamethoxam by Corn
+x <- lm(data = neonic[neonic$pesticide == "Thiamethoxam",], log10(pest_amount+1) ~ row_crop_cont)
+Anova(x)
+
+# both pesticides by corn
+x <- lm(data = neonic_tc, log10(pest_amount+1) ~ row_crop_cont)
+Anova(x)
+
+
+# were sites high or low crop
+colSums(table(pollen23$Yard_name,pollen23$cornPres)==0)
+
+
+#####################################################################################################
+# REPEAT ABOVE FIGURE WITH ANALYTICAL CORN VALUES
+
+
+# find samples with neonics
+cloThi_sum <- CloThi %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Batch.ID, cornPres, plantingWindow) %>% # pick variables to group by
+  summarise(
+    ppb = sum(pest_amount, na.rm = T),
+  ) 
+
+
+# grouped boxplot
+ggplot(cloThi_sum, aes(x=plantingWindow, y=ppb, fill=cornPres)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = cornPres), size = 5, shape = 21, position = position_jitterdodge()) +
+  ylab("THIX + CLO (ppb)") + # y axis label
+  xlab("Sampling Period") + # x axis label
+  labs(fill = " ")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.83,.9), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A"))
+
+
+# grouped boxplot
+ggplot(neonic, aes(x=plantingWindow, y=pest_amount, fill=cornPres)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = cornPres), size = 5, shape = 21, position = position_jitterdodge()) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab("Sampling Period") + # x axis label
+  labs(fill = " ")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.9), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A")) 
+
+
+# grouped boxplot
+ggplot(neonic, aes(x=cornPres, y=pest_amount, fill=pesticide)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(fill = pesticide), size = 5, shape = 21, position = position_jitterdodge(jitter.width = 4, jitter.height = .1)) +
+  ylab("Neonic Detections (ppb)") + # y axis label
+  xlab(" ") + # x axis label
+  labs(fill = "Neonicotinoids:")+
+  theme_minimal(base_size = 17) + # size of the text and label ticks
+  theme(legend.position = c(.85,.76), legend.key.size = unit(1.3, 'cm'),
+        legend.text = element_text(size=17)) + # place the legend at the top
+  scale_fill_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
+
+mean(pollen23$row_crop_cont, na.rm=T)
+
+# beekeeper vs corn data
+ggplot(pollen23[!pollen23$Row_crop_site=="?",], aes(x=Row_crop_site, y=row_crop_cont)) + 
+  geom_boxplot(size=1, outlier.shape = NA) +
+  geom_point(aes(color = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
+  ylab("% Row Crop Cover") + # y axis label
+  xlab("Beekeeper Row Crop Classification") + # x axis label
+  theme_minimal(base_size = 17) +
+  theme(legend.position = c(8,8)) +
+  scale_color_manual(values = c("black", "black")) +
+  scale_y_continuous(labels = scales::percent)
+
+
+# chemical richness
+pollen_richness <- detections2023pollen %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Sample.ID.1, plantingWindow) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+    row_crop= mean(row_crop_cont, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T)
+  ) 
+
+m <- glm(data = pollen_richness, n ~ row_crop + plantingWindow, family = poisson())
+summary(m)
+
+
+ggplot(pollen_richness, aes(x=row_crop, y=n, color=plantingWindow)) +
+  geom_point(size=4) +
+  ylab("# Pesticide Detections") + # y axis label
+  xlab("% Row Crop Cover") + # x axis label
+  labs(color = NULL) +
+  theme_minimal(base_size = 17) +
+  theme(legend.position = "top",
+        legend.text = element_text(size=17)) +
+  geom_smooth(method='lm') +
+  scale_color_manual(values = c("#5071A0", "#E77624")) +
+  scale_x_continuous(labels = scales::percent)
+
+
+
+
+########################################################################################################
+###############################  Plants Figures  #######################################################
+########################################################################################################
+
+# factor and change factor level order
+detections2023plants$date <- as.Date(detections2023plants$Date_collected, format = "%d-%b")
+detections2023plants$plantingWindow <- ifelse(month(detections2023plants$date) == 5, "Planting Window", "After Planting")
+detections2023plants$plantingWindow <- factor(detections2023plants$plantingWindow, levels = c("Planting Window", "After Planting"))
+
+# mark neonics
+detections2023plants$type <- ifelse(detections2023plants$pesticide == "Clothianidin"| detections2023plants$pesticide == 'Imidacloprid' | detections2023plants$pesticide == "Acetamiprid" | detections2023plants$pesticide == "Thiamethoxam", "Neonic.", "Other")
+
+# remove corn and soy
+detections2023plants_noCrop <- detections2023plants[!detections2023plants$Plant.Species=="corn tassel",]
+detections2023plants_noCrop <- detections2023plants_noCrop[!detections2023plants_noCrop$Plant.Species=="soy bloom",]
+
+# chemical richness
+plant_richness <- detections2023plants_noCrop %>% # operate on the dataframe (ds_2021) 
+  group_by(Plant.Species, type) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+    sample_n = length(unique(Sample.ID.1)),
+    mean = mean(pest_amount, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T),
+    out = n/sample_n
+  ) 
+
+
+
+nums <- detections2023plants_noCrop %>% # operate on the dataframe (ds_2021) 
+  group_by(Plant.Species) %>% # pick variables to group by
+  summarise(
+    max = max(pest_amount),
+  ) 
+
+
+# detection and load of pesticides on flowers
+ggplot(plant_richness) +
+  geom_bar( aes(x=Plant.Species, y=out, fill=type), stat="identity") +
+  theme_classic(base_size = 18) +
+  ylab("# Pesticide Detections/Sample") + # y axis label
+  xlab(NULL) + # x axis label
+  labs(fill = NULL) +
+  theme(legend.position = c(.8,.85),
+        legend.text = element_text(size=18)) +
+  scale_y_continuous(
+    sec.axis = sec_axis(~.*17, name = "Average Detected (ppb)")) +
+  scale_fill_manual(values = c("#E77624", "#519E9A")) +
+  scale_x_discrete(guide = guide_axis(angle = 45)) +
+  expand_limits(y = c(0, 10)) +
+  annotate(geom = "point", x=c(1:7), y=(nums$max/17), color="#9E519F", shape = 18, size = 9) +
+  theme( axis.line.y.right = element_line(color = "#9E519F"), 
+         axis.ticks.y.right = element_line(color = "#9E519F"),
+         axis.text.y.right = element_text(color = "#9E519F"),
+         axis.title.y.right = element_text(color = "#9E519F"))
+
+
+
+# mark neonics
+detections2023plants$type <- ifelse(detections2023plants$pesticide == "Clothianidin"| detections2023plants$pesticide == 'Imidacloprid' | detections2023plants$pesticide == "Acetamiprid" | detections2023plants$pesticide == "Thiamethoxam", "Neonic.", "Other")
+
+detections2023plants[detections2023plants$pest_amount > 0 & detections2023plants$type == "Neonic.",]
+
+# number of detections in plants by chemical
+detections2023plants %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(Plant.Species, type) %>% # pick variables to group by
+  summarise(
+    n = length(pest_amount),
+    n_sample = length(unique(Sample.ID.1)),
+    mean = mean(pest_amount, na.rm = T),
+    min = min(pest_amount, na.rm = T),
+    max = max(pest_amount, na.rm = T)
+  ) 
+
+
+
+# apple (100%) N = 1, (mean = 7.88, min = 7.88, max = 7.88) (Clothianidin)
+# corn (100%) N = 8, (mean = 3.13, min = 1.78, max = 7.53) (Clothianidin)
+# dandelion (100%), N = 4, (mean = 4.22, min = 1.02, max = 8.23) (Clothianidin)
+
+########################################################################################################
+###############################  Create A Table  #######################################################
+########################################################################################################
+
+
+
+tosi <- read.csv("data/TosiLethal.csv", header = TRUE, 
+                  stringsAsFactors = FALSE, skip = 1)
+class <- dplyr::select(tosi, Pesticide.name, Pesticide.type)
+names(class)[1] <- "pesticide"
+
+
+# remove value as NAs
+pollen2023_Pos <- pollen2023[!is.na(pollen2023$pest_amount),]
+
+
+pest_summary23 <- pollen2023_Pos %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
+  group_by(pesticide, ) %>% # pick variables to group by
+  summarise(
+    
+    detections = length(pest_amount),
+    max_ppb = max(pest_amount),
+  ) 
+
+# add sample to count
+pest_summary23 <- merge(x = pest_summary23, y = class, all.x = T, by = "pesticide")
+
+pest_summary23
+
+count <- rbind(plant_count, pollen_count)
+
+
+
+count$rounded <- round(count$mean, 3)
+count$sample <- c(rep("Plant", length(plant_count$n)), rep("Pollen", length(pollen_count$n)))
+
+countMerge <- merge(x = count, y = class, all.x = T, by = "pesticide")
+
+# detections of chemcials for plants and pollen
+paste("For Plants:", sum(plant_count$n), "detections of", length(plant_count$n), "chemicals")
+paste("For Pollen:", sum(pollen_count$n), "detections of", length(pollen_count$n), "chemicals")
+
+pollen_count
+
+#write.csv(pest_summary23, "pest_summary23.csv")
+#write.csv(countMerge, "pest_summary23.csv")
+
+
+
+#########################
+# Soil
+
+
+soil <- plant23[plant23$Sample.ID.2 =="Soil ",]
+
+soilDet <- soil[!is.na(soil$pest_amount),]
+soilDet$type <- ifelse(soilDet$pesticide == "Clothianidin"| soilDet$pesticide == 'Imidacloprid' | soilDet$pesticide == "Acetamiprid" | soilDet$pesticide == "Thiamethoxam", "Neonic.", "Other")
+
+
+soilNic <- soilDet[soilDet$type=="Neonic.",]
+
+table(soilNic$Sample.ID.1)
+
+min(soilNic$pest_amount)
+
+
+setwd("/Users/pburnham/Documents/GitHub")
+# Read in Cornell Results 2021-2023
+social <- read.csv("NAPPC datasheet - Social Immunity Mark-recapture data.csv", header = TRUE, 
+                     stringsAsFactors = FALSE)
+library(dplyr)
+social <- select(social, UBO_status, bee_survival_ratio_b.g)[complete.cases(select(social, UBO_status, bee_survival_ratio_b.g)),]
+
+kruskal.test(social$bee_survival_ratio_b.g~social$UBO_status)
+
+
+
+
+
+
+
+
+
+
+############## MAKE MAP #######################
 #######################################################################
 
 library(terra)
@@ -947,493 +1632,4 @@ subplot(
   titleY = FALSE,
   margin = 0.03
 )
-
-
-
-# detection and load of pesticides on flowers
-ggplot(pest_summary23) +
-  geom_bar(aes(x=pesticide, y=n, fill = Pesticide.type),  stat="identity") +
-  theme_classic(base_size = 18) +
-  ylab("# Pesticide Detections/Sample") + # y axis label
-  xlab(NULL) + # x axis label
-  scale_x_discrete(guide = guide_axis(angle = 45)) +  
-  theme(legend.position = "top",
-        legend.text = element_text(size=18)) +
-  scale_y_continuous(
-    sec.axis = sec_axis(~.*17, name = "Average Detected (ppb)")) +  expand_limits(y = c(0, 50))
-
-
-
-  annotate(geom = "point", x=c(1:7), y=(nums$max/17), color="#9E519F", shape = 18, size = 9) +
-  theme( axis.line.y.right = element_line(color = "#9E519F"), 
-         axis.ticks.y.right = element_line(color = "#9E519F"),
-         axis.text.y.right = element_text(color = "#9E519F"),
-         axis.title.y.right = element_text(color = "#9E519F"))
-
-
-
-# create date structure
-detections2023pollen$date <- as.Date(x = detections2023pollen$Date_collected, format = c("%Y-%m-%d"))
-
-# marke neonics
-detections2023pollen$type <- ifelse(detections2023pollen$pesticide == "Clothianidin"| detections2023pollen$pesticide == 'Imidacloprid' | detections2023pollen$pesticide == "Acetamiprid" | detections2023pollen$pesticide == "Thiamethoxam", "Neonic.", "Other")
-
-
-ggplot(detections2023pollen, aes(x=date, y=pest_amount, color=type)) +
-  geom_point(size=3.5) +
-  ylab("Neonic Detections (ppb)") + # y axis label
-  xlab("Date") + # x axis label
-  labs(color = "Pesticide Type:") +
-  theme_minimal(base_size = 17) +
-  theme(legend.position = "top",
-        legend.text = element_text(size=17)) +
-  geom_smooth(method='lm') +
-  scale_color_manual(values = c("#5071A0", "#E77624"))+
-  scale_y_log10()
-
-
-
-
-
-
-#remove 'Soy bloom' and 'Corn tassel' from plant data
-plants2023NoCrops <- detections2023plants[!detections2023plants$Plant.Species == "corn tassel", ]
-plants2023NoCrops <- plants2023NoCrops[!plants2023NoCrops$Plant.Species == "soy bloom", ]
-
-# number of detections in plants by chemical (soy and corn excluded)
-plant_count <- plants2023NoCrops %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(pesticide) %>% # pick variables to group by
-  summarise(
-    n = length(pest_amount),
-    mean = mean(pest_amount, na.rm = T),
-    min = min(pest_amount, na.rm = T),
-    max = max(pest_amount, na.rm = T)
-  ) 
-
-plant_count # add table here
-
-length(unique(plants2023NoCrops$Sample.ID.1))
-
-# percentage of plants with neonics, excluding soy and corn (I think only CLOTH was found on plants)
-
-# only neonics
-neonic <- filter(pollen2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
-
-#only neonics for plants
-neonicplants <- filter(plants2023, pesticide == "Clothianidin"| pesticide == 'Imidacloprid' | pesticide == "Acetamiprid" | pesticide == "Thiamethoxam")
-
-#remove 'Soy bloom' and 'Corn tassel' from plant data
-neonicPlants2023NoCrops <- neonicplants[!neonicplants$Plant.Species == "corn tassel", ]
-neonicPlants2023NoCrops <- neonicPlants2023NoCrops[!neonicPlants2023NoCrops$Plant.Species == "soy bloom", ]
-
-# factor and change factor level order
-neonic$plantingWindow <- factor(neonic$plantingWindow, levels = c("Planting Window", "After Planting"))
-neonic$Row_crop_site <- factor(neonic$Row_crop_site, levels = c("Y", "N"))
-
-# replace NA with 0
-neonic$pest_amount[is.na(neonic$pest_amount)] <- 0
-
-
-# find samples with neonics
-neo_sum <- neonic %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Batch.ID, Row_crop_site) %>% # pick variables to group by
-  summarise(
-    n = sum(pest_amount, na.rm = T),
-  ) 
-
-neo_sumPlants <- neonicPlants2023NoCrops %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Batch.ID, Row_crop_site) %>% # pick variables to group by
-  summarise(
-    n = sum(pest_amount, na.rm = T),
-  ) 
-
-posNic <- neonic[neonic$pest_amount > 0,]
-
-# find samples with neonics
-neo_yrd <- posNic %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Yard_name) %>% # pick variables to group by
-  summarise(
-    n = length(pest_amount),
-  ) 
-
-# neonic stats
-sum(neo_yrd$n) # positive for neonics
-min(posNic$pest_amount)
-max(posNic$pest_amount)
-
-
-# calculate neonic presence absence for pollen samples
-neo_sum$neoPres <- ifelse(neo_sum$n > 0, 1, 0)
-percentSamplesNeo <- sum(neo_sum$neoPres)/length(neo_sum$neoPres) * 100
-percentSamplesNeo
-neo_sum_Y <- neo_sum[neo_sum$Row_crop_site == "Y",]
-percentInRowCropNeo <- sum(neo_sum_Y$neoPres)/length(neo_sum_Y$neoPres) * 100
-sum(neo_sum_Y$neoPres)
-length(neo_sum_Y$neoPres)
-percentInRowCropNeo
-
-# calculate neonic presence absence for plant samples
-neo_sumPlants$neoPres <- ifelse(neo_sumPlants$n > 0, 1, 0)
-percentSamplesNeoPlants <- sum(neo_sumPlants$neoPres)/length(neo_sumPlants$neoPres) * 100
-percentSamplesNeoPlants
-sum(neo_sumPlants$neoPres)
-length(neo_sumPlants$neoPres)
-neo_sum_Yplants <- neo_sumPlants[neo_sumPlants$Row_crop_site == "Y",]
-percentInRowCropNeoPlants <- sum(neo_sum_Yplants$neoPres)/length(neo_sum_Yplants$neoPres) * 100
-percentInRowCropNeoPlants
-
-pollen23 %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Beekeeper) %>% # pick variables to group by
-  summarise(
-    n = length(unique(Yard_name)),
-  ) 
-
-
-length(table(pollen23$Beekeeper)) # beekeepers
-length(table(pollen23$Yard_name)) # Apiaries
-
-
-##############################################################################
-# Pollen Figures
-##############################################################################
-
-neonic$cornPres <- ifelse(neonic$row_crop_cont > 0.05, "High Crop", "Low Crop")
-pollen23$cornPres <- ifelse(pollen23$row_crop_cont > 0.05, "High Crop", "Low Crop")
-CloThi <- filter(neonic, pesticide == "Clothianidin"| pesticide == "Thiamethoxam")
-
-
-# find samples with neonics
-cloThi_sum <- CloThi %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Batch.ID, Row_crop_site, plantingWindow) %>% # pick variables to group by
-  summarise(
-    ppb = sum(pest_amount, na.rm = T),
-  ) 
-
-
-# grouped boxplot
-ggplot(cloThi_sum, aes(x=plantingWindow, y=ppb, fill=Row_crop_site)) + 
-  geom_boxplot(size=1, outlier.shape = NA) +
-  geom_point(aes(fill = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
-  ylab("THIX + CLO (ppb)") + # y axis label
-  xlab("Sampling Period") + # x axis label
-  labs(fill = "Row Crop Present:")+
-  theme_minimal(base_size = 17) + # size of the text and label ticks
-  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
-        legend.text = element_text(size=17)) + # place the legend at the top
-  scale_fill_manual(values = c("#9E519F","#519E9A"))
-
-
-# grouped boxplot
-ggplot(neonic, aes(x=plantingWindow, y=pest_amount, fill=Row_crop_site)) + 
-  geom_boxplot(size=1, outlier.shape = NA) +
-  geom_point(aes(fill = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
-  ylab("Neonic Detections (ppb)") + # y axis label
-  xlab("Sampling Period") + # x axis label
-  labs(fill = "Row Crop Present:")+
-  theme_minimal(base_size = 17) + # size of the text and label ticks
-  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
-        legend.text = element_text(size=17)) + # place the legend at the top
-  scale_fill_manual(values = c("#9E519F","#519E9A")) 
-
-
-
-# grouped boxplot
-ggplot(neonic, aes(x=Row_crop_site, y=pest_amount, fill=pesticide)) + 
-  geom_boxplot(size=1, outlier.shape = NA) +
-  geom_point(aes(fill = pesticide), size = 5, shape = 21, position = position_jitterdodge(jitter.width = 4, jitter.height = .1)) +
-  ylab("Neonic Detections (ppb)") + # y axis label
-  xlab("Row Crop Present") + # x axis label
-  labs(fill = "Neonicotinoids:")+
-  theme_minimal(base_size = 17) + # size of the text and label ticks
-  theme(legend.position = c(.85,.8), legend.key.size = unit(1.3, 'cm'),
-        legend.text = element_text(size=17)) + # place the legend at the top
-  scale_fill_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
-
-
-clrs <- c("#5071A0", "#E77624", "#EE2E27", "#9E519F","#519E9A")
-
-
-
-neonic_tc <- neonic[neonic$pesticide == "Thiamethoxam" | neonic$pesticide == "Clothianidin",]
-
-ggplot(neonic_tc, aes(x=row_crop_cont, y=pest_amount, color=pesticide)) +
-  geom_point(size=4) +
-  ylab("Neonic Detections (ppb)") + # y axis label
-  xlab("% Corn Cover") + # x axis label
-  labs(color = "Neonicotinoids:") +
-  theme_minimal(base_size = 17) +
-  theme(legend.position = c(.85,.8),
-      legend.text = element_text(size=17)) +
-  geom_smooth(method='lm') +
-  scale_color_manual(values = c("#5071A0", "#E77624")) +
-  scale_x_continuous(labels = scales::percent)
-
-
-
-# Clothianidin by corn
-x <- lm(data = neonic[neonic$pesticide == "Clothianidin",], log10(pest_amount+1) ~ row_crop_cont)
-Anova(x)
-
-# Thiamethoxam by Corn
-x <- lm(data = neonic[neonic$pesticide == "Thiamethoxam",], log10(pest_amount+1) ~ row_crop_cont)
-Anova(x)
-
-# both pesticides by corn
-x <- lm(data = neonic_tc, log10(pest_amount+1) ~ row_crop_cont)
-Anova(x)
-
-
-# were sites high or low crop
-colSums(table(pollen23$Yard_name,pollen23$cornPres)==0)
-
-
-#####################################################################################################
-# REPEAT ABOVE FIGURE WITH ANALYTICAL CORN VALUES
-
-
-# find samples with neonics
-cloThi_sum <- CloThi %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Batch.ID, cornPres, plantingWindow) %>% # pick variables to group by
-  summarise(
-    ppb = sum(pest_amount, na.rm = T),
-  ) 
-
-
-# grouped boxplot
-ggplot(cloThi_sum, aes(x=plantingWindow, y=ppb, fill=cornPres)) + 
-  geom_boxplot(size=1, outlier.shape = NA) +
-  geom_point(aes(fill = cornPres), size = 5, shape = 21, position = position_jitterdodge()) +
-  ylab("THIX + CLO (ppb)") + # y axis label
-  xlab("Sampling Period") + # x axis label
-  labs(fill = " ")+
-  theme_minimal(base_size = 17) + # size of the text and label ticks
-  theme(legend.position = c(.83,.9), legend.key.size = unit(1.3, 'cm'),
-        legend.text = element_text(size=17)) + # place the legend at the top
-  scale_fill_manual(values = c("#9E519F","#519E9A"))
-
-
-# grouped boxplot
-ggplot(neonic, aes(x=plantingWindow, y=pest_amount, fill=cornPres)) + 
-  geom_boxplot(size=1, outlier.shape = NA) +
-  geom_point(aes(fill = cornPres), size = 5, shape = 21, position = position_jitterdodge()) +
-  ylab("Neonic Detections (ppb)") + # y axis label
-  xlab("Sampling Period") + # x axis label
-  labs(fill = " ")+
-  theme_minimal(base_size = 17) + # size of the text and label ticks
-  theme(legend.position = c(.85,.9), legend.key.size = unit(1.3, 'cm'),
-        legend.text = element_text(size=17)) + # place the legend at the top
-  scale_fill_manual(values = c("#9E519F","#519E9A")) 
-
-
-# grouped boxplot
-ggplot(neonic, aes(x=cornPres, y=pest_amount, fill=pesticide)) + 
-  geom_boxplot(size=1, outlier.shape = NA) +
-  geom_point(aes(fill = pesticide), size = 5, shape = 21, position = position_jitterdodge(jitter.width = 4, jitter.height = .1)) +
-  ylab("Neonic Detections (ppb)") + # y axis label
-  xlab(" ") + # x axis label
-  labs(fill = "Neonicotinoids:")+
-  theme_minimal(base_size = 17) + # size of the text and label ticks
-  theme(legend.position = c(.85,.76), legend.key.size = unit(1.3, 'cm'),
-        legend.text = element_text(size=17)) + # place the legend at the top
-  scale_fill_manual(values = c("#9E519F","#519E9A", "#E77624","#5071A0"))
-
-mean(pollen23$row_crop_cont, na.rm=T)
-
-# beekeeper vs corn data
-ggplot(pollen23[!pollen23$Row_crop_site=="?",], aes(x=Row_crop_site, y=row_crop_cont)) + 
-  geom_boxplot(size=1, outlier.shape = NA) +
-  geom_point(aes(color = Row_crop_site), size = 5, shape = 21, position = position_jitterdodge()) +
-  ylab("% Row Crop Cover") + # y axis label
-  xlab("Beekeeper Row Crop Classification") + # x axis label
-  theme_minimal(base_size = 17) +
-  theme(legend.position = c(8,8)) +
-  scale_color_manual(values = c("black", "black")) +
-  scale_y_continuous(labels = scales::percent)
-
-
-# chemical richness
-pollen_richness <- detections2023pollen %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Sample.ID.1, plantingWindow) %>% # pick variables to group by
-  summarise(
-    n = length(pest_amount),
-    row_crop= mean(row_crop_cont, na.rm = T),
-    min = min(pest_amount, na.rm = T),
-    max = max(pest_amount, na.rm = T)
-  ) 
-
-m <- glm(data = pollen_richness, n ~ row_crop + plantingWindow, family = poisson())
-summary(m)
-
-
-ggplot(pollen_richness, aes(x=row_crop, y=n, color=plantingWindow)) +
-  geom_point(size=4) +
-  ylab("# Pesticide Detections") + # y axis label
-  xlab("% Row Crop Cover") + # x axis label
-  labs(color = NULL) +
-  theme_minimal(base_size = 17) +
-  theme(legend.position = "top",
-        legend.text = element_text(size=17)) +
-  geom_smooth(method='lm') +
-  scale_color_manual(values = c("#5071A0", "#E77624")) +
-  scale_x_continuous(labels = scales::percent)
-
-
-
-
-########################################################################################################
-###############################  Plants Figures  #######################################################
-########################################################################################################
-
-# factor and change factor level order
-detections2023plants$date <- as.Date(detections2023plants$Date_collected, format = "%d-%b")
-detections2023plants$plantingWindow <- ifelse(month(detections2023plants$date) == 5, "Planting Window", "After Planting")
-detections2023plants$plantingWindow <- factor(detections2023plants$plantingWindow, levels = c("Planting Window", "After Planting"))
-
-# mark neonics
-detections2023plants$type <- ifelse(detections2023plants$pesticide == "Clothianidin"| detections2023plants$pesticide == 'Imidacloprid' | detections2023plants$pesticide == "Acetamiprid" | detections2023plants$pesticide == "Thiamethoxam", "Neonic.", "Other")
-
-# remove corn and soy
-detections2023plants_noCrop <- detections2023plants[!detections2023plants$Plant.Species=="corn tassel",]
-detections2023plants_noCrop <- detections2023plants_noCrop[!detections2023plants_noCrop$Plant.Species=="soy bloom",]
-
-# chemical richness
-plant_richness <- detections2023plants_noCrop %>% # operate on the dataframe (ds_2021) 
-  group_by(Plant.Species, type) %>% # pick variables to group by
-  summarise(
-    n = length(pest_amount),
-    sample_n = length(unique(Sample.ID.1)),
-    mean = mean(pest_amount, na.rm = T),
-    min = min(pest_amount, na.rm = T),
-    max = max(pest_amount, na.rm = T),
-    out = n/sample_n
-  ) 
-
-
-
-nums <- detections2023plants_noCrop %>% # operate on the dataframe (ds_2021) 
-  group_by(Plant.Species) %>% # pick variables to group by
-  summarise(
-    max = max(pest_amount),
-  ) 
-
-
-# detection and load of pesticides on flowers
-ggplot(plant_richness) +
-  geom_bar( aes(x=Plant.Species, y=out, fill=type), stat="identity") +
-  theme_classic(base_size = 18) +
-  ylab("# Pesticide Detections/Sample") + # y axis label
-  xlab(NULL) + # x axis label
-  labs(fill = NULL) +
-  theme(legend.position = c(.8,.85),
-        legend.text = element_text(size=18)) +
-  scale_y_continuous(
-    sec.axis = sec_axis(~.*17, name = "Average Detected (ppb)")) +
-  scale_fill_manual(values = c("#E77624", "#519E9A")) +
-  scale_x_discrete(guide = guide_axis(angle = 45)) +
-  expand_limits(y = c(0, 10)) +
-  annotate(geom = "point", x=c(1:7), y=(nums$max/17), color="#9E519F", shape = 18, size = 9) +
-  theme( axis.line.y.right = element_line(color = "#9E519F"), 
-         axis.ticks.y.right = element_line(color = "#9E519F"),
-         axis.text.y.right = element_text(color = "#9E519F"),
-         axis.title.y.right = element_text(color = "#9E519F"))
-
-
-
-# mark neonics
-detections2023plants$type <- ifelse(detections2023plants$pesticide == "Clothianidin"| detections2023plants$pesticide == 'Imidacloprid' | detections2023plants$pesticide == "Acetamiprid" | detections2023plants$pesticide == "Thiamethoxam", "Neonic.", "Other")
-
-detections2023plants[detections2023plants$pest_amount > 0 & detections2023plants$type == "Neonic.",]
-
-# number of detections in plants by chemical
-detections2023plants %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(Plant.Species, type) %>% # pick variables to group by
-  summarise(
-    n = length(pest_amount),
-    n_sample = length(unique(Sample.ID.1)),
-    mean = mean(pest_amount, na.rm = T),
-    min = min(pest_amount, na.rm = T),
-    max = max(pest_amount, na.rm = T)
-  ) 
-
-
-
-# apple (100%) N = 1, (mean = 7.88, min = 7.88, max = 7.88) (Clothianidin)
-# corn (100%) N = 8, (mean = 3.13, min = 1.78, max = 7.53) (Clothianidin)
-# dandelion (100%), N = 4, (mean = 4.22, min = 1.02, max = 8.23) (Clothianidin)
-
-########################################################################################################
-###############################  Create A Table  #######################################################
-########################################################################################################
-
-
-
-tosi <- read.csv("data/TosiLethal.csv", header = TRUE, 
-                  stringsAsFactors = FALSE, skip = 1)
-class <- dplyr::select(tosi, Pesticide.name, Pesticide.type)
-names(class)[1] <- "pesticide"
-
-
-# remove value as NAs
-pollen2023_Pos <- pollen2023[!is.na(pollen2023$pest_amount),]
-
-
-pest_summary23 <- pollen2023_Pos %>% # operate on the dataframe (ds_2021) and assign to new object (pltN)
-  group_by(pesticide, ) %>% # pick variables to group by
-  summarise(
-    
-    detections = length(pest_amount),
-    max_ppb = max(pest_amount),
-  ) 
-
-# add sample to count
-pest_summary23 <- merge(x = pest_summary23, y = class, all.x = T, by = "pesticide")
-
-pest_summary23
-
-count <- rbind(plant_count, pollen_count)
-
-
-
-count$rounded <- round(count$mean, 3)
-count$sample <- c(rep("Plant", length(plant_count$n)), rep("Pollen", length(pollen_count$n)))
-
-countMerge <- merge(x = count, y = class, all.x = T, by = "pesticide")
-
-# detections of chemcials for plants and pollen
-paste("For Plants:", sum(plant_count$n), "detections of", length(plant_count$n), "chemicals")
-paste("For Pollen:", sum(pollen_count$n), "detections of", length(pollen_count$n), "chemicals")
-
-pollen_count
-
-#write.csv(pest_summary23, "pest_summary23.csv")
-#write.csv(countMerge, "pest_summary23.csv")
-
-
-
-#########################
-# Soil
-
-
-soil <- plant23[plant23$Sample.ID.2 =="Soil ",]
-
-soilDet <- soil[!is.na(soil$pest_amount),]
-soilDet$type <- ifelse(soilDet$pesticide == "Clothianidin"| soilDet$pesticide == 'Imidacloprid' | soilDet$pesticide == "Acetamiprid" | soilDet$pesticide == "Thiamethoxam", "Neonic.", "Other")
-
-
-soilNic <- soilDet[soilDet$type=="Neonic.",]
-
-table(soilNic$Sample.ID.1)
-
-min(soilNic$pest_amount)
-
-
-setwd("/Users/pburnham/Documents/GitHub")
-# Read in Cornell Results 2021-2023
-social <- read.csv("NAPPC datasheet - Social Immunity Mark-recapture data.csv", header = TRUE, 
-                     stringsAsFactors = FALSE)
-library(dplyr)
-social <- select(social, UBO_status, bee_survival_ratio_b.g)[complete.cases(select(social, UBO_status, bee_survival_ratio_b.g)),]
-
-kruskal.test(social$bee_survival_ratio_b.g~social$UBO_status)
-
 
