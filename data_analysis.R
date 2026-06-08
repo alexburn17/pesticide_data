@@ -30,6 +30,10 @@ crops <- read.csv("data/vbl_crop_properties_2021_2023.csv", header = TRUE,
 codes <- read.csv("data/CDL_codes_names_colors.csv", header = TRUE, 
                    stringsAsFactors = FALSE)
 
+
+Colloss <- read.csv("data/2023Loss.csv", header = TRUE, 
+                   stringsAsFactors = FALSE)
+
 # complete cases for codes
 codes <- codes[!codes$Class_Names== " ",]
 
@@ -217,6 +221,14 @@ detections2023pollenMites <- detections2023pollen
 
 detections2023pollen <- detections2023pollen[!detections2023pollen$pesticide == "X2.4.DMPF",]
 
+
+
+detections2023pollen <- merge(x = detections2023pollen, y = Colloss, all.x = TRUE, by = "Yard_name")
+
+
+
+
+
 # make dataset wide form for multivar
 pest_wide_pollen <- detections2023pollen %>%
   pivot_wider(
@@ -237,6 +249,8 @@ pest_wide <- pest_wide_pollen %>%
     pesticide_load = rowSums(select(., all_of(pest_cols)), na.rm = TRUE)
   )
 
+# add loss to pest data wide
+pest_wide_loss <- pest_wide[!is.na(pest_wide$percentLoss),]
 
 
 # NMDS
@@ -1629,4 +1643,104 @@ subplot(
   titleY = FALSE,
   margin = 0.03
 )
+
+
+
+
+
+#################################################################################################################
+# colony loss anlyses
+################################################################################################################
+
+pest_wide_loss$lossBin <- ifelse(pest_wide_loss$percentLoss < 20, "Low", "High")
+
+library(vegan)
+library(grid)
+library(ape)
+
+
+
+pest_wide_loss$pesticide_load
+
+plot(y = pest_wide_loss$percentLoss, x = pest_wide_loss$pesticide_load)
+
+m <- lm(data = pest_wide_loss, percentLoss ~ pesticide_richness)
+Anova(m)
+
+# pesticide columns
+pest_cols <- names(pest_wide_loss)[
+  match("Thiabendazole", names(pest_wide_loss)):
+    match("Mandipropamid", names(pest_wide_loss))
+]
+
+# data prep
+plot_dat <- pest_wide_loss %>%
+  filter(!is.na(lossBin)) %>%
+  mutate(lossBin = factor(lossBin))
+
+pest_mat <- plot_dat %>%
+  select(all_of(pest_cols)) %>%
+  mutate(across(everything(), as.numeric))
+
+keep_complete <- complete.cases(pest_mat)
+plot_dat <- plot_dat[keep_complete, ]
+pest_mat  <- pest_mat[keep_complete, ]
+
+# log transform to retain zeroes
+pest_log <- log1p(as.matrix(pest_mat))
+
+# euclidean distance + PCoA
+d <- dist(pest_log, method = "euclidean")
+pcoa_res <- ape::pcoa(d)
+
+site_scores <- as.data.frame(pcoa_res$vectors[, 1:2])
+names(site_scores) <- c("PCoA1", "PCoA2")
+
+plot_dat <- bind_cols(plot_dat, site_scores)
+
+# PERMANOVA
+adonis_res <- adonis2(pest_log ~ lossBin, data = plot_dat, method = "euclidean")
+adonis_res
+
+# fit vectors from original pesticide matrix
+ef <- envfit(site_scores, pest_mat, permutations = 999)
+
+vec_scores <- as.data.frame(scores(ef, display = "vectors"))
+vec_scores$variable <- rownames(vec_scores)
+vec_scores$pval <- ef$vectors$pvals
+
+vec_scores_sig <- vec_scores %>%
+  filter(pval < 0.001)
+
+arrow_mult <- 1.2
+
+ggplot(plot_dat, aes(x = PCoA1, y = PCoA2, color = lossBin)) +
+  geom_point(size = 3) +
+  stat_ellipse(linewidth = 2) +
+  geom_segment(
+    data = vec_scores_sig,
+    aes(
+      x = 0, y = 0,
+      xend = PCoA1 * arrow_mult,
+      yend = PCoA2 * arrow_mult
+    ),
+    arrow = arrow(length = unit(0.2, "cm")),
+    inherit.aes = FALSE,
+    color = "black"
+  ) +
+  geom_text(
+    data = vec_scores_sig,
+    aes(
+      x = PCoA1 * arrow_mult,
+      y = PCoA2 * arrow_mult,
+      label = variable
+    ),
+    inherit.aes = FALSE,
+    size = 5,
+    color = "black"
+  ) +
+  theme_minimal(base_size = 20) +
+  theme(legend.position = "top") +
+  labs(color = "Loss bin")
+
 
