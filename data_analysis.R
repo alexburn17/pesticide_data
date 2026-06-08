@@ -213,6 +213,10 @@ library(dplyr)
 library(tidyr)
 
 
+detections2023pollenMites <- detections2023pollen
+
+detections2023pollen <- detections2023pollen[!detections2023pollen$pesticide == "X2.4.DMPF",]
+
 # make dataset wide form for multivar
 pest_wide_pollen <- detections2023pollen %>%
   pivot_wider(
@@ -220,11 +224,11 @@ pest_wide_pollen <- detections2023pollen %>%
     values_from = pest_amount,
     values_fill = list(pest_amount = 0)
   )
-pest_wide_pollen
-
 
 # names of pesticides
 pest_cols <- unique(detections2023pollen$pesticide)
+
+
 
 # create new vars
 pest_wide <- pest_wide_pollen %>%
@@ -245,6 +249,7 @@ pest_mat <- pest_wide %>%
   select(all_of(pest_cols)) %>%
   mutate(across(everything(), as.numeric)) %>%
   mutate(across(everything(), log1p))
+
 
 set.seed(123)
 nmds <- metaMDS(
@@ -268,14 +273,15 @@ vec_scores <- as.data.frame(scores(vec_fit, display = "vectors"))
 vec_scores$variable <- rownames(vec_scores)
 vec_scores$pval <- vec_fit$vectors$pvals
 vec_scores_sig <- vec_scores %>%
-  filter(pval <= 0.05)
+  filter(pval <= 0.0001)
+
 
 
 arrow_mult <- 1.5
 
 ggplot(plot_dat, aes(x = NMDS1, y = NMDS2, color = Row_crop_site)) +
   geom_point(size = 3) +
-  stat_ellipse(linewidth = 1) +
+  stat_ellipse(linewidth = 2) +
   geom_segment(
     data = vec_scores_sig,
     aes(
@@ -294,9 +300,15 @@ ggplot(plot_dat, aes(x = NMDS1, y = NMDS2, color = Row_crop_site)) +
       label = variable
     ),
     inherit.aes = FALSE,
-    size = 4
+    size = 6
   ) +
-  theme_bw()
+  theme_minimal(base_size = 20) + 
+  theme(legend.position = "top") +
+  labs(color = "Row Crop Site:") +
+  scale_color_manual(
+    values = c("#9E519F", "#519E9A"),
+    labels = c("N" = "No", "Y" = "Yes")
+  )
 
 adonis2(pest_mat ~ Row_crop_site, data = pest_wide, method = "bray")
 
@@ -398,7 +410,9 @@ ggplot(plot_df, aes(x = score, y = value, color = PC)) +
 
 
 #Here
-
+library(dplyr)
+library(tidyr)
+library(ggplot2)
 library(cowplot)
 
 plot_df <- pestCrop %>%
@@ -429,10 +443,11 @@ plot_df <- pestCrop %>%
 
 p_load <- plot_df %>%
   filter(metric == "log_pesticide_load") %>%
-  ggplot(aes(x = Row_crop_site, y = mean, color = plantingWindow, fill = plantingWindow)) +
+  ggplot(aes(x = Row_crop_site, y = mean, fill = plantingWindow)) +
   geom_col(
     position = position_dodge(width = 0.8),
     width = 0.7,
+    alpha = 1
   ) +
   geom_errorbar(
     aes(ymin = mean - se, ymax = mean + se),
@@ -441,19 +456,23 @@ p_load <- plot_df %>%
   ) +
   labs(
     x = "Row crop site",
-    y = "Log10 pesticide load"
+    y = "Log10 pesticide load",
+    fill = "Planting window"
   ) +
   theme_minimal() +
-  scale_color_manual(values = c("#9E519F", "#519E9A")) +
   scale_fill_manual(values = c("#9E519F", "#519E9A")) +
-  theme(legend.position = "none")
+  theme(
+    legend.position = "top",
+    legend.box = "horizontal"
+  )
 
 p_rich <- plot_df %>%
   filter(metric == "pesticide_richness") %>%
-  ggplot(aes(x = Row_crop_site, y = mean, color = plantingWindow, fill = plantingWindow)) +
+  ggplot(aes(x = Row_crop_site, y = mean, fill = plantingWindow)) +
   geom_col(
     position = position_dodge(width = 0.8),
     width = 0.7,
+    alpha = 1
   ) +
   geom_errorbar(
     aes(ymin = mean - se, ymax = mean + se),
@@ -465,37 +484,15 @@ p_rich <- plot_df %>%
     y = "Pesticide richness"
   ) +
   theme_minimal() +
-  scale_color_manual(values = c("#9E519F", "#519E9A")) +
   scale_fill_manual(values = c("#9E519F", "#519E9A")) +
   theme(legend.position = "none")
 
-legend_plot <- plot_df %>%
-  filter(metric == "pesticide_richness") %>%
-  ggplot(aes(x = Row_crop_site, y = mean, color = plantingWindow, fill = plantingWindow)) +
-  geom_col() +
-  theme_minimal() +
-  scale_color_manual(values = c("#9E519F", "#519E9A")) +
-  scale_fill_manual(values = c("#9E519F", "#519E9A")) +
-  labs(fill = "Planting window", color = "Planting window")
-
-legend <- cowplot::get_legend(
-  legend_plot +
-    theme(
-      legend.position = "top",
-      legend.box = "horizontal"
-    )
-)
-
 cowplot::plot_grid(
-  legend,
-  cowplot::plot_grid(p_load, p_rich, ncol = 2, align = "h"),
-  ncol = 1,
-  rel_heights = c(0.12, 1)
+  p_load,
+  p_rich,
+  ncol = 2,
+  align = "h"
 )
-
-
-
-
 
 library(emmeans)
 
