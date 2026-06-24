@@ -1659,88 +1659,144 @@ library(grid)
 library(ape)
 
 
-
-pest_wide_loss$pesticide_load
-
-plot(y = pest_wide_loss$percentLoss, x = pest_wide_loss$pesticide_load)
-
-m <- lm(data = pest_wide_loss, percentLoss ~ pesticide_richness)
-Anova(m)
-
-# pesticide columns
+# ============================================================
+# 1. Identify pesticide columns
+# ============================================================
 pest_cols <- names(pest_wide_loss)[
   match("Thiabendazole", names(pest_wide_loss)):
     match("Mandipropamid", names(pest_wide_loss))
 ]
 
-# data prep
-plot_dat <- pest_wide_loss %>%
-  filter(!is.na(lossBin)) %>%
-  mutate(lossBin = factor(lossBin))
+# ============================================================
+# 2. Prepare data
+# ============================================================
+dat <- pest_wide_loss %>%
+  mutate(
+    across(all_of(pest_cols), as.numeric),
+    percentLoss = as.numeric(percentLoss)
+  )
 
-pest_mat <- plot_dat %>%
-  select(all_of(pest_cols)) %>%
-  mutate(across(everything(), as.numeric))
+# ============================================================
+# 3. Aggregate to one row per site
+#    Site is defined here by Latitude + Longitude
+# ============================================================
+site_level <- dat %>%
+  group_by(Latitude, Longitude) %>%
+  summarise(
+    # keep one colony-loss value per site
+    percentLoss = first(na.omit(percentLoss)),
+    lossBin = first(na.omit(lossBin)),
+    ColonyCount = if ("ColonyCount" %in% names(dat)) first(na.omit(ColonyCount)) else NA_real_,
+    Yard_name = if ("Yard_name" %in% names(dat)) first(na.omit(Yard_name)) else NA_character_,
+    CountyName = if ("CountyName" %in% names(dat)) first(na.omit(CountyName)) else NA_character_,
 
-keep_complete <- complete.cases(pest_mat)
-plot_dat <- plot_dat[keep_complete, ]
-pest_mat  <- pest_mat[keep_complete, ]
+    # cumulative pesticide burden across repeated samples
+    across(all_of(pest_cols), ~ sum(.x, na.rm = TRUE)),
+    .groups = "drop"
+  )
 
-# log transform to retain zeroes
-pest_log <- log1p(as.matrix(pest_mat))
+# ============================================================
+# 4. Derive site-level pesticide metrics
+# ============================================================
+site_level <- site_level %>%
+  mutate(
+    pesticide_load_site = rowSums(across(all_of(pest_cols)), na.rm = TRUE),
+    pesticide_richness_site = rowSums(across(all_of(pest_cols), ~ .x > 0), na.rm = TRUE),
+    clean_status = ifelse(pesticide_richness_site == 0, "Clean", "Not clean"),
+    clean_status = factor(clean_status, levels = c("Clean", "Not clean")),
+    lossBin = factor(lossBin)
+  )
 
-# euclidean distance + PCoA
-d <- dist(pest_log, method = "euclidean")
-pcoa_res <- ape::pcoa(d)
+# optional check
+table(site_level$clean_status, useNA = "ifany")
+summary(site_level$pesticide_load_site)
+summary(site_level$pesticide_richness_site)
 
-site_scores <- as.data.frame(pcoa_res$vectors[, 1:2])
-names(site_scores) <- c("PCoA1", "PCoA2")
+# ============================================================
+# 5. Continuous colony loss models
+# ============================================================
+# unweighted
+mod_clean_lm <- lm(percentLoss ~ clean_status, data = site_level)
+mod_rich_lm  <- lm(percentLoss ~ pesticide_richness_site, data = site_level)
+mod_load_lm  <- lm(percentLoss ~ log10(pesticide_load_site + 1), data = site_level)
 
-plot_dat <- bind_cols(plot_dat, site_scores)
+summary(mod_clean_lm)
+summary(mod_rich_lm)
+summary(mod_load_lm)
 
-# PERMANOVA
-adonis_res <- adonis2(pest_log ~ lossBin, data = plot_dat, method = "euclidean")
-adonis_res
+car::Anova(mod_clean_lm)
+car::Anova(mod_rich_lm)
+car::Anova(mod_load_lm)
 
-# fit vectors from original pesticide matrix
-ef <- envfit(site_scores, pest_mat, permutations = 999)
+# weighted versions if ColonyCount exists and is not all NA
+if ("ColonyCount" %in% names(site_level) && !all(is.na(site_level$ColonyCount))) {
+  
+  mod_clean_lm_wt <- lm(
+    percentLoss ~ clean_status,
+    data = site_level,
+    weights = ColonyCount
+  )
+  
+  mod_rich_lm_wt <- lm(
+    percentLoss ~ pesticide_richness_site,
+    data = site_level,
+    weights = ColonyCount
+  )
+  
+  mod_load_lm_wt <- lm(
+    percentLoss ~ log10(pesticide_load_site + 1),
+    data = site_level,
+    weights = ColonyCount
+  )
+  
+  summary(mod_clean_lm_wt)
+  summary(mod_rich_lm_wt)
+  summary(mod_load_lm_wt)
+  
+  car::Anova(mod_clean_lm_wt)
+  car::Anova(mod_rich_lm_wt)
+  car::Anova(mod_load_lm_wt)
+}
 
-vec_scores <- as.data.frame(scores(ef, display = "vectors"))
-vec_scores$variable <- rownames(vec_scores)
-vec_scores$pval <- ef$vectors$pvals
+# ============================================================
+# 6. Binary colony loss models
+# ============================================================
+# If lossBin is coded as text (e.g. "Low"/"High"), this will work as a factor model.
+mod_clean_glm <- glm(lossBin ~ clean_status, data = site_level, family = binomial)
+mod_rich_glm  <- glm(lossBin ~ pesticide_richness_site, data = site_level, family = binomial)
+mod_load_glm  <- glm(lossBin ~ log10(pesticide_load_site + 1), data = site_level, family = binomial)
 
-vec_scores_sig <- vec_scores %>%
-  filter(pval < 0.001)
+summary(mod_clean_glm)
+summary(mod_rich_glm)
+summary(mod_load_glm)
 
-arrow_mult <- 1.2
+car::Anova(mod_clean_glm)
+car::Anova(mod_rich_glm)
+car::Anova(mod_load_glm)
 
-ggplot(plot_dat, aes(x = PCoA1, y = PCoA2, color = lossBin)) +
-  geom_point(size = 3) +
-  stat_ellipse(linewidth = 2) +
-  geom_segment(
-    data = vec_scores_sig,
-    aes(
-      x = 0, y = 0,
-      xend = PCoA1 * arrow_mult,
-      yend = PCoA2 * arrow_mult
-    ),
-    arrow = arrow(length = unit(0.2, "cm")),
-    inherit.aes = FALSE,
-    color = "black"
-  ) +
-  geom_text(
-    data = vec_scores_sig,
-    aes(
-      x = PCoA1 * arrow_mult,
-      y = PCoA2 * arrow_mult,
-      label = variable
-    ),
-    inherit.aes = FALSE,
-    size = 5,
-    color = "black"
-  ) +
-  theme_minimal(base_size = 20) +
-  theme(legend.position = "top") +
-  labs(color = "Loss bin")
+# ============================================================
+# 7. Simple plots
+# ============================================================
+library(ggplot2)
 
+p1 <- ggplot(site_level, aes(x = clean_status, y = percentLoss)) +
+  geom_boxplot() +
+  geom_jitter(width = 0.1, alpha = 0.7) +
+  theme_minimal() +
+  labs(x = "Pesticide status", y = "Percent colony loss")
 
+p2 <- ggplot(site_level, aes(x = pesticide_richness_site, y = percentLoss)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Site-level pesticide richness", y = "Percent colony loss")
+
+p3 <- ggplot(site_level, aes(x = log10(pesticide_load_site + 1), y = percentLoss)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(x = "Log10 site-level pesticide load", y = "Percent colony loss")
+
+p1
+p2
+p3
