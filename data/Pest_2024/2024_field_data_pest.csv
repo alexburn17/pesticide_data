@@ -1,0 +1,236 @@
+Sample ID,Weight(g),Sample_Type,brand,Year_collected,Month_assigned,Beekeeper,Email,Phone number,Yard_name,County,Address,Latitude,Longitude,Trap Start Date,Trap End Date,Notes
+Munkres_1_2024,11.03,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #11 SW ,,,,,,5/13/24,
+Munkres_2_2024,16.74,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #14 NE ,,,,,,5/13/24,
+Munkres_3_2024,16.05,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #2 NE ,,,,,,5/13/24,
+Munkres_4_2024,15.97,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #4 NE ,,,,,,5/13/24,
+Munkres_5_2024,18.27,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #13 SE ,,,,,,5/13/24,
+Munkres_6_2024,18.24,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #15 NW ,,,,,,5/13/24,
+Munkres_7_2024,15.64,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #12 Center ,,,,,,5/13/24,
+Munkres_8_2024,15.13,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #5 SE ,,,,,,5/13/24,
+Munkres_9_2024,9.56,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #1 NW,,,,,,5/13/24,
+Munkres_10_2024,15.74,Apple blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #3 Center West,,,,,,5/13/24,
+Morales_1_2024,15.3,Bird Seed,ACE Hardware Striped Sunflower Seed,2024,,,,,,,,,,,7/1/24,"15.0% Crude Protein, 21.0% Crude Fat, 42.0% Crude Fiber, 12.0% Moisture"
+Morales_2_2024,22,Bird Seed,Kaytee Nyjer Seed ,2024,,,,,,,,,,,7/1/24,"18.0% Crude Protein, 27.0% Crude Fiber, 35.0% Crude Fat, 12.0% Moisture"
+Morales_3_2024,16.7,Bird Seed,Kaytee Nyjer Nut & Fruit Blend,2024,,,,,,,,,,,7/1/24,"18.0% Crude Protein, 42.0% Crude Fat, 12.0% Crude Fiber, 12.0% Moisture"
+Morales_4_2024,16.8,Bird Seed,Petco Black Oil Sunflower Seed,2024,,,,,,,,,,,7/1/24,"14.5% Crude Protein, 17% Crude Fiber, 38% Crude Fat, 12% Moisture"
+Alger 1 2024,0.56,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,5/23,
+Alger 2 2024,0.54,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,5/23,
+Alger 3 2024,0.36,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,5/23,
+Alger 4 2024,0.47,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,5/23,
+Alger 5 2024,0.38,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,5/23,
+Alger 6 2024,0.33,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,5/23,
+Alger 7 2024,0.45,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,5/23,
+Alger 8 2024,0.55,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,5/23,
+Alger 9 2024,0.43,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,5/23,
+Alger 10 2024,0.58,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,5/23,
+Alger 11 2024,0.5,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,5/23,
+Alger 12 2024,0.12,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,5/24,
+Alger 13 2024,0.28,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,5/24,
+Alger 14 2024,0.51,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,5/24,
+Alger 15 2024,0.3,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,5/24,
+Alger 16 2024,0.13,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,5/24,
+Alger 17 2024,0.44,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,5/24,
+Alger 18 2024,0.32,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,5/24,
+Alger 19 2024,0.62,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,5/24,
+Alger 20 2024,0.49,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,5/24,
+Alger 21 2024,0.49,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,5/24,
+Alger 22 2024,0.19,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,5/24,
+Alger 23 2024,0.59,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,5/24,
+Alger 24 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,5/24,
+Alger 25 2024,0.69,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,5/24,
+Alger 26 2024,0.5,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/24,
+Alger 27 2024,0.58,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,5/28,
+Alger 28 2024,0.22,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,5/28,
+Alger 29 2024,0.26,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/28,
+Alger 30 2024,0.43,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/28,
+Alger 31 2024,0.27,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/28,
+Alger 32 2024,0.57,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/28,
+Alger 33 2024,0.73,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,5/28,
+Alger 34 2024,0.39,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,5/28,
+Alger 35 2024,0.64,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,5/28,
+Alger 36 2024,0.07,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/28,
+Alger 37 2024,0.05,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/28,
+Alger 38 2024,0.5,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/28,
+Alger 39 2024,0.13,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 40 2024,0.22,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 41 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 42 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 43 2024,0.23,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 44 2024,0.16,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 45 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 46 2024,0.2,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 47 2024,0.19,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 48 2024,0.2,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,,8/14,
+Alger 49 2024,0.09,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 50 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 51 2024,0.23,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 52 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 53 2024,0.22,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 54 2024,0.2,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 55 2024,0.19,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 56 2024,0.15,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 57 2024,0.25,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 58 2024,0.15,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,,8/14,
+Alger 59 2024,0.19,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/14,
+Alger 60 2024,0.16,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/14,
+Alger 61 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/14,
+Alger 62 2024,0.3,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 63 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 64 2024,0.39,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 65 2024,0.27,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 66 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 67 2024,0.2,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 68 2024,0.21,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 69 2024,0.28,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 70 2024,0.23,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 71 2024,0.61,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 72 2024,0.35,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Birch Lane,Franklin,,44.8377598,-73.0983369,,8/14,
+Alger 73 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 74 2024,0.3,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 75 2024,0.26,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 76 2024,0.22,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 77 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 78 2024,0.15,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 79 2024,0.26,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 80 2024,0.27,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 81 2024,0.23,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,,8/14,
+Alger 82 2024,0.25,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 82-A 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/15,
+Alger 83 2024,0.2,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 84 2024,0.21,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 85 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 86 2024,0.32,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 87 2024,0.26,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 88 2024,0.23,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 89 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 90 2024,0.16,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,,Franklin,,,,,8/15,
+Alger 91 2024,0.25,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Martin,Franklin,,44.736855,-73.086849,,8/15,
+Alger 92 2024,0.27,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 93 2024,0.19,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 94 2024,0.27,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 95 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 96 2024,0.3,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 97 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 98 2024,0.33,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 99 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 100 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 101 2024,0.37,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,,8/15,
+Alger 102 2024,0.22,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 103 2024,0.27,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 104 2024,0.18,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 105 2024,0.21,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 106 2024,0.22,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 107 2024,0.24,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 108 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 109 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 110 2024,0.16,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 111 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Allard,Franklin,,44.809611,-73.162286,,8/16,
+Alger 112 2024,0.16,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Alger 113 2024,0.14,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Alger 114 2024,0.19,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Alger 115 2024,0.13,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Alger 117 2024,0.17,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Alger 118 2024,0.57,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Alger 119 2024,0.57,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Alger 120 2024,0.21,Bombus,,2024,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,8/16,
+Munkres_11_2024,34.52,Dandelion blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #22,,,,,,5/13/24,
+Munkres_12_2024,57.48,Dandelion blooms,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #21,,,,,,5/13/24,
+Goossen_1_2024,9.22,Pollen,,2024,May,Reed Goossen,rgoossen@gmail.com,215-595-6391,Safford Street Apiary,Bennington,na,42.8820092,-73.1872057,5/13/24,5/14/24,
+Lindenmeyr_1_2024,9.03,Pollen,,2024,May,Rebecca Lindenmeyr,becclebean@gmail.com,802-363-3044,Farm Craft,Chittenden,6608 Route 116 Shelburne VT 05482,na,na,5/21/24,5/23/24,trap turned on 2 hrs before adjacent field was planted with Syngenta corn
+Dorschner_1_2024,10.06,Pollen,,2024,May,Cheryl Dorschner,dorschner.cheryl@gmail.com,802-578-8030,na,Chittenden,2361 North Williston Rd.,44º27º55N,72º5º23W,5/18/24,5/20/24,"Planting began May 8 but nuc had not arrived, bees not ready. Continued through May 20. About 4 fields of soybeans, then corn was planted. Likely also produced within 0.5 miles are 2 alfalfa fields chopped May 18-19 and will be planted with corn shortly. Facebook 'friend' Mary Whitcomb (Williston VT) for extensive photos and dates of Pioneer and Brevanbt treated soy and corn crops in both North Williston and Essex farms."
+Lavigne_1_2024,8.32,Pollen,,2024,May,Russel Lavigne,rlavignevt@comcast.net,802-524-7331,Fox Haven Hives,Franklin,na,44.7734,-73.1414,5/19/24,5/21/24,
+Higgins_1_2024,9.6,Pollen,,2024,May,John Higgins,b@birdlandhives.com,802-649-5230,Tucker,Windsor,na,45.7531,-72.357,5/25/24,5/27/24,Sunny foraging days
+Olsen_1_2024,9.31,Pollen,,2024,May,Ed Olsen,elmore73@gmail.com,802-272-3956,Nyumba Chawe,Lamoille,680 Laporte Rd. Morrisville VT 05661,na,na,5/12/24,5/14/24,Dandelions just about full bloom today
+Bresser_1_2024,8.65,Pollen,,2024,May,Dannah Bresser,Dannahb@gmail.com,802-355-4404,Colchester,Chittenden,na,44.495281,-73.157834,5/20/24,5/22/24,
+Palmer_1_2024,9.78,Pollen,,2024,May,Mike Palmer,michael.lowe.palmer@gmail.com,,Ferland,Franklin,,44.948247,-73.082924,5/23/24,5/27/24,
+Palmer_2_2024,9.11,Pollen,,2024,May,Mike Palmer,,,Gagne,Franklin,,45.000194,-73.078139,5/23/24,5/27/24,
+Palmer_3_2024,8.88,Pollen,,2024,May,Mike Palmer,,,Bessette,Franklin,,44.809611,-73.162286,5/23/24,5/27/24,
+Palmer_4_2024,9.25,Pollen,,2024,May,Mike Palmer,,,Boulerice,Franklin,,44.865005,-73.116706,5/23/24,5/27/24,
+Palmer_5_2024,9.25,Pollen,,2024,May,Mike Palmer,,,Decker,Franklin,,44.879938,-73.075525,5/23/24,5/27/24,
+Palmer_6_2024,9.14,Pollen,,2024,May,Mike Palmer,,,Camisa,Franklin,,44.786556,-73.103833,5/23/24,5/27/24,
+Palmer_7_2024,9.56,Pollen,,2024,May,Mike Palmer,,,Martin,Franklin,,44.736855,-73.086849,5/23/24,5/27/24,
+Palmer_8_2024,8.27,Pollen,,2024,May,Mike Palmer,,,Birch,Franklin,,44.8377598,-73.0983369,5/23/24,5/27/24,
+Mraz_1_2024,8.96,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Old Lady,Addison,,44.047418,-73.29822,5/15/24,5/16/24,Seeding/spraying
+Mraz_2_2024,9.89,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Old Lady,Addison,,44.047418,-73.29822,5/19/24,5/20/24,Seeding 
+Mraz_3_2024,10.44,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Old Lady,Addison,,44.047418,-73.29822,5/19/24,5/20/24,Seeding 
+Mraz_4_2024,9.14,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Wales,Addison,,44.062404,-73.236992,5/15/24,5/16/24,Seeding 
+Mraz_5_2024,9.03,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Wales,Addison,,44.062404,-73.236992,5/19/24,5/20/24,Seeding 
+Mraz_6_2024,9.11,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Wales,Addison,,44.062404,-73.236992,5/21/24,5/22/24,Seeding 
+Mraz_7_2024,8.96,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Fish & Game,Addison,,44.085588,-73.349736,5/19/24,5/20/24,Seeding 
+Mraz_8_2024,10.55,Pollen,,2024,May,Curtis Mraz,curtis@champlainvalleyapiaries.com,802-388-7724,Fish & Game,Addison,,44.085588,-73.349736,5/22/24,5/24/24,Seeding 
+Steinthorsson_1_2024,9.27,Pollen,,2024,May,Georg Steinthorsson,gsteinth@gmail.com,802-598-9617,North Hero Georg and Susan,,829 W Shore Rd. North Hero VT,,,5/18/24,5/19/24,Low volume
+Steinthorsson_2_2024,9.33,Pollen,,2024,May,Georg Steinthorsson,gsteinth@gmail.com,802-598-9617,North Hero Georg and Susan,,829 W Shore Rd. North Hero VT,,,5/25/24,5/26/24,Cornfield being planted across the road
+Wolfe_1_2024,5.85,Pollen,,2024,June,Julie Wolfe,jwolfe2384@comcast.net,802-734-4302,Wolfe,Chittenden,2384 Oak Hill Rd. Williston VT 05495,,,6/10/24,6/12/24,36 hr collection
+Lalumiere_1_2024,9.64,Pollen,,2024,June,Andrea Lalumiere,andrea.lalumiere@gmail.com,802-989-1522,Home,Addison,,44.2025807,-73.322424,6/11/24,6/13/24,
+Geiger_1_2024,9.65,Pollen,,2024,June,Gib Geiger,geiger@madriver.com,802-349-9250,Home/Farm Yard,Washington,1719 Common Rd. Waitsfield VT,,,6/11/24,6/14/2024,Trap was turned on three weeks after corn was planted
+Driscoll_1_2024,10.41,Pollen,,2024,June,Louisa Driscoll,ldriscoll1212@gmail.com,802-473-6011,Home,Caledonia,711 W. Hill Rd. St Johnsbury VT,,,6/12/24,6/14/24,
+Bretti_1_2024,10.25,Pollen,,2024,June,Andrew Bretti,acbretti@gmail.com,401-218-2319,Moo & Bee,Chittenden,227 Nashville Rd. Jericho VT 05465,,,6/17/24,6/20/24,"Trap was on for nearly 3 days during first 2 days of mid-june heat wave. There were small ants in pollen collection basket, some made it into sample."
+Koch_1_2024,0.64,Pollen,,2024,June,Jeff Koch,jrk237@yahoo.com,570-436-6101,Home Yard,Orleans,923 Buck Hill Rd. Lowell VT 05847,,,6/18/24,6/20/24,Very hot/humid days. Rained on 6/19 for about 15 mins (12-12:15)
+Petrucelli_1_2024,10.02,Pollen,,2024,June,Annette Petrucelli,anetinvt@gmail.com,802-238-8547,Home,Windsor,1691 Davis Rd. S Royalton VT,,,6/25/24,6/26/24,Good weather
+Roy_1_2024,10.01,Pollen,,2024,June,Ruth M Roy,roy4967@aol.com,802-793-1383,Royal View,Lamoille,136 Trombley Hwy Hyde Park VT 05655,,,6/18/24,6/20/24,Good weather
+Whitehouse_1_2024,10.07,Pollen,,2024,June,Colin Whitehouse,cwhitehouse@gmail.com,802-922-1649,White Rocks Apiary,Rutland,921 Sugar Hill Rd. Wallingford VT 05773,,,6/15/24,6/17/24,Most pollen was much darker than I expected
+Conrad_1_2024,9.76,Pollen,,2024,July,Ross Conrad,dancingbhoney@gmail.com,,Elmer Farm,,,43.98382935,-73.10688972,7/11/24,7/13/24,
+Conrad_2_2024,9.18,Pollen,,2024,July,Ross Conrad,dancingbhoney@gmail.com,,Rt-125,,,44.00307165,-73.21828723,7/11/24,7/13/24,
+Battaglini_1_2024,9.57,Pollen,,2024,May,Jeff Battaglini,weisbatty@gmail.com,802-896-9770,Biggs,Windham,,43º01'57.87N,72º53'22.11W,5/24/24,5/25/24,
+Battaglini_2_2024,9.86,Pollen,,2024,May,Jeff Battaglini,weisbatty@gmail.com,802-896-9770,BFF,Windham,,42º55'19.83N,72º50'02.26W,5/24/24,5/25/24,
+Lane_1_2024,7.36,Pollen,,2024,July,Sandy & Peter Lane,pspsl@aol.com,802-881-2351,Hive Minders @ Rodent Ridge,Franklin,,44.65298ºN,-73.03264ºW,7/13/24,7/16/24,"Materials: Betterbee pollen trap, quart freezer bag"
+Nash_1_2024,9.23,Pollen,,2024,July,Steven Nash,vtscnash@comcast.net,802-324-9257,Steven Nash,Chittenden,8 Wildwood Dr. Essex Junction VT,44.48784,-73.07773,7/17/24,7/18/24,Mostly residential
+Stoner_1_2024,10.25,Pollen,,2024,July,Rick Stoner,rstoner@stonerandrews.com,802-238-4058,Haytumble,Chittenden,204 Haytumble St. Shelburne VT,,,7/15/24,7/16/24,Trap was turned on after epic rains-- no row crops in the area
+Cornish_1_2024,8.75,Pollen,,2024,June,Tim Cornish,tim.cornish@gmail.com,802-238-3607,Cornish Family Apiary,Chittenden,79 Honey Hill Rd. Hinesburg VT 05461,,,6/15/2024,6/18/2024,"Hive swarmed just before pollen trap was opened. Corn planting in early June, 1 mile from apiary"
+Drutchas_1_2024,7.02,Pollen,,2024,July,Richard and Genevieve Drutchas,genevieve@beehavenhoneyfarm.com,802-793-1102,Home Apiary,Washington,18 Norton Rd. Worcester VT 05682,,,7/14/24,7/16/24,"Flooding around us, damp before samples were taken. High heat and humidity and pop up showers. Bee less active"
+Drutchas_2_2024,5.2,Pollen,,2024,July,Richard and Genevieve Drutchas,genevieve@beehavenhoneyfarm.com,802-793-1102,High School Apiary,Washington,5 H.S. Drive. Montpelier VT 05602,,,7/15/24,7/17/24,Rec field clover @ HS-- looks to be source of this pollen pretty exclusively
+Cerf_1_2024,9.38,Pollen,,2024,July,Dean J Cerf DVM,docdjc@hotmail.com,201-906-5610,Bee Yard,Orange,416 Brook Rd. Chelsea VT 05038,,,7/8/24,7/10/24,Trap turned on when neighbroing corn was about 2' tall
+Willard_1_2024,10.41,Pollen,,2024,July,Michael Willard,michaelkwillard@concast.net,802-999-6506,Home Yard,Franklin,,44.6687,-72.988,7/22/24,7/24/24,Nothing particular other than corn stalks were tasseling in our area
+Abbott_1_2024,8.83,Pollen,,2024,June,Mike Abbottt,mabbott217@gmail.com,802-310-0330,Mikes House,Chittenden,41 Lori Lane Burlington VT 05408,,,6/28/24,6/30/24,
+Beaupre_1_2024,9.78,Pollen,,2024,July,Marc Beaupre,mebeaupre@gmail.com,802-922-8735,Meadowside,Chittenden,202 Chapin Rd. Essex VT 05452,,,7/12/24,7/13/24,
+Achilles_1_2024,10.14,Pollen,,2024,July,Rob and Cheryl Achilles,cherylachilles@gmail.com,802-384-4022,Home,Chittenden,,44.555717,-73.136633,7/16/24,7/18/24,
+Oehl_1_2024,8.76,Pollen,,2024,July,Chris Oehl,fcoehl@gmail.com,330-317-6542,Home yard,Windsor,802 Breezy Hill Rd. Springfield VT 05156,43.17814,-72.5249,7/22/24,7/24/24,Raining most of 7/23 and 7/24
+Wilson_1_2024,10.39,Pollen,,2024,July,Helen Wilson,tamarackplace@gmail.com,603-991-6198,1 Hive,Caledonia,,44.46802759,-71.99243447,7/9/24,7/12/24,So much rain on 7/11 when it wasnt raining the hive was very busy. It was open longer due to rain
+Alves_1_2024,5.8,Pollen,,2024,July,Charles Ferree & Caroline Alves,caroline77alves@gmail.com,802-482-3643,Alves/Ferree,Addison,2572 Gilman Rd. Monkton VT,,,7/21/24,7/22/24,
+Palmer_9_2024,9.7,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Ferland,Franklin,,44.948247,-73.082924,8/14/24,8/16/24,
+Palmer_10_2024,9.78,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Gagne,Franklin,,45.000194,-73.078139,8/14/24,8/16/24,
+Palmer_11_2024,10,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Bessette,Franklin,,44.809611,-73.162286,8/14/24,8/16/24,
+Palmer_12_2024,9.41,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Boulerice,Franklin,,44.865005,-73.116706,8/14/24,8/16/24,
+Palmer_13_2024,9.61,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Decker,Franklin,,44.879938,-73.075525,8/14/24,8/16/24,
+Palmer_14_2024,9.12,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Camisa,Franklin,,44.786556,-73.103833,8/14/24,8/16/24,
+Palmer_15_2024,9.55,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Martin,Franklin,,44.736855,-73.086849,8/14/24,8/16/24,
+Palmer_16_2024,9.18,Pollen,,2024,August,Mike Palmer,michael.lowe.palmer@gmail.com,802-324-1427,Birch,Franklin,,44.8377598,-73.0983369,8/14/24,8/16/24,
+Knox_1_2024,3.19,Pollen,,2024,May,Michael Knox,mjk61210@gmail.com,802-999-9432,Knox Honey Works,Chittenden,,44.4909831,-75.10182969,5/16/24,5/17/24,Bees used rear entrance. Still do
+Graves_1_2024,9.67,Pollen,,2024,August,Judith Graves,trainem@hotmail.com,802-373-7924,Athens Drive,Chittenden,,44.502815,-73.101735,8/24/24,8/24/24,Collected 55g 8am-5pm. Bees were bearding and the nights were cool.
+Baczewski_1_2024,8.41,Pollen,,2024,August,Rebecca Baczewski,rebecca.baczewski@gmail.com,802-999-5476,Home,Chittenden,,44.602742,-73.022346,8/19/24,8/20/24,"Rainy and humid so pollen stuck together, Not near any commercial corn or soy fields. Across from elementary school."
+Langston_1_2024,9.33,Pollen,,2024,August,Erica Langston,eannelangston@gmail.com,305-322-5412,Merry Weathers,Addison,532 Shacksboro Rd. Shoreham VT,,,8/11/24,8/14/24,
+Schwartz_1_2024,9.4,Pollen,,2024,August,Jeff Shwartz,jeffschw@gmail.com,802-318-3099,Madison,Chittenden,6002 Dorset St Shelburne VT,,,8/13/24,8/15/24,No corn fields close by that I am aware of.
+Putnam_1_2024,10.57,Pollen,,2024,August,Fred Putnam,countryblossomshoney@gmail.com,802-247-3323,Leicester,Addison,,43.865229,-73.079816,8/17/24,8/20/24,80 acres of field corn within 1.6 miles to the west of the apiary
+Putnam_6_2024,8.54,Pollen,,2024,August,Fred Putnam,countryblossomshoney@gmail.com,802-247-3323,Sudbury,Rutland,,43.824476,-73.173908,8/17/24,8/20/24,No planted aq field crops within 3 miles of apiary. Five acres of soybeans 3 miles away over a ridge
+Putnam_8_2024,9.6,Pollen,,2024,August,Fred Putnam,countryblossomshoney@gmail.com,802-247-3323,Home,Rutland,,43.81516667,-73.07111111,8/17/24,8/20/24,270 acres of field corn 200 yards 0.12 mi to 1.62mi north of apiary. 50 acres field corn and soybeans 0.5 mi to 1.5 mi south of the apiary. 40+ acres of field corn 1.2 mi to 2 yards to 1.45 mi west.
+Stoddard_1_2024,9.73,Pollen,,2024,August,Bob and Mary Stoddard,stoddardmary@yahoo.com,914-391-6441,Two Pond Farm,Windsor,340 Steele Rd. Sharon VT 05065,,,8/11/24,8/13/24,
+Davis_1_2024,9.8,Pollen,,2024,July,Jeanne Davis,jeannedavis59@gmail.com,802-823-7955,Home yard,Bennington,173 Pratt Rd. Pownal 05261,,,8/9/24,8/11/24,No neighboring field crops- wild flowers and veg gardens
+Davis_2_2024,8.34,Pollen,,2024,July,Jeanne Davis,jeannedavis59@gmail.com,802-823-7955,Home yard,Bennington,173 Pratt Rd. Pownal 05261,,,8/19/24,8/21/24,No neighboring field crops- wild flowers and veg gardens
+Yankura_1_2024,8.74,Pollen,,2024,June,Joanne Yankura,yankpark@gmail.com,802-558-7939,Blueberry Hill Apiary,Windham,26 Blueberry Hill Dr. Wilmington VT 05363,,,6/11/24,6/12/24,"No agricultural fields growing corn or soy in my area. In bloom = lupine, red & white clover, chives, scallions"
+Butler_1_2024,10.28,Pollen,,2024,August,Wesley Butler,limeridgesw@gmail.com,802-458-1666,Home yard,Addison,746 Halpin Rd. Middlebury VT 05753,,,8/13/24,8/15/24,Trap was turned on to coincide with two sunniest days often week
+Pronzato_1_2024,9.38,Pollen,,2024,June,Michael Pronzato,michaelpronzato@gmail.com,843-607-0923,Home,Addison,785 Hardscrabble Rd. Bristol VT,,,,6/17/24,
+Braman_1_2024,9.56,Pollen,,2024,August,Bianca Braman,birchbeekeeping@gmail.com,518-796-6906,Kranz,Chittenden,"961 Lake Road, Milton VT",,,8/9/24,8/13/24,Corn tasseling in my area during this time.
+Wolf_1_2024,9.36,Pollen,,2024,July,Kristin Wolf,kwolf@champlain.edu,802-829-1754,Champlain College Apiary,Chittenden,253 S Willard St Burlington VT,44.472772,-73.206954,7/14/24,7/16/24,
+Deemer_1_2024,4.72,Pollen,,2024,May,Kathy Deemer,beetenderfarm@gmail.com,,Home,Chittenden,"151 Proctor Kelly Ln., Shelburne VT 05482",,,,,
+Alger 33-A,5.32,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,08/08/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 33-B,1.7,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,08/08/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 33-C,1.01,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,08/08/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 33-D,2.23,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,08/08/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 33-E,3.86,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,08/08/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 33-F,4.61,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,08/08/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 7A,5.67,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/19/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 7B,1.18,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/19/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 7C,1.18,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/19/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 7D,4.35,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/19/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 7E,4.25,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/19/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Alger 7F,5.92,Pollen,,2023,,Mike Palmer,mpalmer@together.net,802-324-1427,Decker,Franklin,,44.879938,-73.075525,,5/19/2023,For comparing with 2023 composite sample. Sorted by pollen type.
+Munkres_13_2024,10.98,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #6 SE,,,,,,5/13/24,
+Munkres_14_2024,11.51,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #7 SW,,,,,,5/13/24,
+Munkres_15_2024,11.34,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #18 SE,,,,,,5/13/24,
+Munkres_16_2024,11.22,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #19 NE,,,,,,5/13/24,
+Munkres_17_2024,9.42,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #8 Center W,,,,,,5/13/24,
+Munkres_18_2024,13.86,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #20 NW,,,,,,5/13/24,
+Munkres_19_2024,12.28,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #16 SW,,,,,,5/13/24,
+Munkres_20_2024,13.75,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Trellis Block #17 Center,,,,,,5/13/24,
+Munkres_21_2024,9.07,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #9 NW,,,,,,5/13/24,
+Munkres_22_2024,9.59,Soil,,2024,May,Andrew Munkres,andrew@lemonfairhoneyworks.com,,Sperry Block #10 NE,,,,,,5/13/24,

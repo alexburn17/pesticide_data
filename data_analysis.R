@@ -508,6 +508,80 @@ cowplot::plot_grid(
   align = "h"
 )
 
+
+
+
+
+
+
+plot_df <- pestCrop %>%
+  filter(
+    !is.na(Row_crop_site),
+    !is.na(pesticide_richness),
+    !is.na(pesticide_load)
+  ) %>%
+  mutate(
+    Row_crop_site = dplyr::recode(Row_crop_site, Y = "Yes", N = "No"),
+    Row_crop_site = factor(Row_crop_site, levels = c("No", "Yes")),
+    log_pesticide_load = log10(pesticide_load + 1)
+  ) %>%
+  select(Row_crop_site, pesticide_richness, log_pesticide_load) %>%
+  pivot_longer(
+    cols = c(pesticide_richness, log_pesticide_load),
+    names_to = "metric",
+    values_to = "value"
+  ) %>%
+  group_by(Row_crop_site, metric) %>%
+  summarise(
+    mean = mean(value, na.rm = TRUE),
+    se = sd(value, na.rm = TRUE) / sqrt(dplyr::n()),
+    .groups = "drop"
+  )
+
+p_load <- plot_df %>%
+  filter(metric == "log_pesticide_load") %>%
+  ggplot(aes(x = Row_crop_site, y = mean, fill = Row_crop_site)) +
+  geom_col(width = 0.7, alpha = 1) +
+  geom_errorbar(
+    aes(ymin = mean - se, ymax = mean + se),
+    width = 0.2
+  ) +
+  labs(
+    x = "Row crop site",
+    y = "Log10 pesticide load"
+  ) +
+  theme_minimal() +
+  scale_fill_manual(values = c("#9E519F", "#519E9A")) +
+  theme(legend.position = "none")
+
+p_rich <- plot_df %>%
+  filter(metric == "pesticide_richness") %>%
+  ggplot(aes(x = Row_crop_site, y = mean, fill = Row_crop_site)) +
+  geom_col(width = 0.7, alpha = 1) +
+  geom_errorbar(
+    aes(ymin = mean - se, ymax = mean + se),
+    width = 0.2
+  ) +
+  labs(
+    x = "Row crop site",
+    y = "Pesticide richness"
+  ) +
+  theme_minimal() +
+  scale_fill_manual(values = c("#9E519F", "#519E9A")) +
+  theme(legend.position = "none")
+
+cowplot::plot_grid(
+  p_load,
+  p_rich,
+  ncol = 2,
+  align = "h"
+)
+
+
+
+
+
+
 library(emmeans)
 
 dat_glm <- pestCrop %>%
@@ -528,7 +602,7 @@ dat_glm <- pestCrop %>%
 # 1. Pesticide richness
 # -----------------------------------
 mod_rich <- glm(
-  pesticide_richness ~ Row_crop_site * plantingWindow,
+  pesticide_richness ~ Row_crop_site,
   data = dat_glm,
   family = poisson
 )
@@ -543,7 +617,7 @@ summary(mod_rich)
 # 2. Log10 pesticide load
 # -----------------------------------
 mod_load <- lm(
-  log_pesticide_load ~ Row_crop_site * plantingWindow,
+  log_pesticide_load ~ Row_crop_site,
   data = dat_glm
 )
 
