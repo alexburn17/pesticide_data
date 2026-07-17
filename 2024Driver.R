@@ -59,7 +59,7 @@ df_out <- merge(x = LS_df, y = field_data, all.x = T, by = c("Sample.ID"))
 
 pollen24_numeric <- return_to_numeric(df_out)
 
-names(pollen24_numeric)
+table(pollen24_numeric$Year_collected)
 
 vars <- c(
   "Weight.g.",
@@ -107,6 +107,8 @@ detections2024pollen <- detections2024pollen[!detections2024pollen$Year_collecte
 
 detections2024pollen$pest_amount <- as.numeric(detections2024pollen$pest_amount)
 
+
+
 # seperate years
 detections2024 <- detections2024pollen[detections2024pollen$Year_collected == 2024,]
 detections2025 <- detections2024pollen[detections2024pollen$Year_collected == 2025,]
@@ -149,7 +151,7 @@ pesticide_lookup <- tribble(
   "X2.4.Dimethylaniline", "Miticide",
   "N...2.4.Dimethylphenyl..N.methylformamidine", "Miticide",
   
-  "Piperonyl.butoxide", "Other"
+  "Piperonyl.butoxide", "Synergist"
 )
 
 
@@ -168,3 +170,9 @@ group_summary25 <- summarize_pesticide_groups(
 )
 
 group_summary25
+
+write.csv(group_summary24, "group_summary24.csv")
+write.csv(group_summary25, "group_summary25.csv")
+
+
+sum(group_summary24$n_detections)

@@ -1,0 +1,8 @@
+Pesticide Group,Detections,Total PPB,Unique Chemicals,chemicals_detected
+Herbicide,53,4832.01,5,"Atrazine, Diuron, Metolachlor, Propazine, Tebuthiuron"
+Insecticide,11,27.57,3,"Carbaryl, Chlorantraniliprole, Phosmet"
+Synergist,3,12.01,1,Piperonyl.butoxide
+Miticide,5,7.97,3,"N...2.4.Dimethylphenyl..N.methylformamidine, X.E..Fenpyroximate, X2.4.Dimethylaniline"
+Unclassified,3,3.24,2,"Fluazinam, X.S..Indoxacarb"
+Fungicide,17,1.88,4,"Azoxystrobin, Fluopyram, Thiophanate.methyl, Trifloxystrobin"
+Neonicotinoid,2,1.2,2,"Clothianidin, Imidacloprid"

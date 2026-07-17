@@ -1,0 +1,7 @@
+Pesticide Group,Detections,Total PPB,Unique Chemicals,chemicals_detected
+Miticide,18,695.75,4,"Coumaphos.oxon, N...2.4.Dimethylphenyl..N.methylformamidine, X.E..Fenpyroximate, X2.4.Dimethylaniline"
+Herbicide,68,200.78,6,"Atrazine, Diuron, Metolachlor, Prometryn, Propazine, Tebuthiuron"
+Fungicide,75,77.16,15,"Azoxystrobin, Boscalid, Difenoconazole, Fenamidone, Fluopyram, Fluoxastrobin, Metalaxyl, Myclobutanil, Penthiopyrad, Picoxystrobin, Propiconazole, Pyraclostrobin, Thiabendazole, Thiophanate.methyl, Trifloxystrobin"
+Insecticide,8,6.96,3,"Carbaryl, Chlorantraniliprole, Phosmet"
+Synergist,13,6.14,1,Piperonyl.butoxide
+Neonicotinoid,17,5.92,3,"Acetamiprid, Clothianidin, Imidacloprid"
